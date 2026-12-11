@@ -106,7 +106,9 @@ dialog::backdrop{background:rgba(21,24,27,.55)}
     <div style="text-align:center;margin-bottom:12px"><svg class="sb" style="height:90px;width:auto" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc3"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc3)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg></div>
     <h1 style="font-size:1.5rem">Funil de vendas</h1>
     <p>Gabriel Motorhomes</p>
-    <label for="senha" style="font-weight:700">Senha do painel</label>
+    <label for="usuario" style="font-weight:700;display:block;text-align:left">Usuário</label>
+    <input id="usuario" autocomplete="username" autocapitalize="none" required>
+    <label for="senha" style="font-weight:700;display:block;text-align:left">Senha</label>
     <input id="senha" type="password" autocomplete="current-password" required>
     <button class="btn pri" type="submit">Entrar</button>
     <p id="erroLogin" role="alert"></p>
@@ -195,9 +197,9 @@ function carregar(){
 }
 
 $('#fLogin').onsubmit = function(e){
-  e.preventDefault(); S.chave = $('#senha').value.trim(); $('#erroLogin').textContent = 'Entrando…';
+  e.preventDefault(); S.chave = $('#usuario').value.trim().toLowerCase() + ':' + $('#senha').value; $('#erroLogin').textContent = 'Entrando…';
   carregar().then(function(){ try{ sessionStorage.setItem('gm_chave', S.chave); }catch(x){} })
-    .catch(function(err){ $('#erroLogin').textContent = err.message.indexOf('Senha') >= 0 ? 'Senha incorreta.' : 'Não foi possível conectar. Verifique a internet.'; });
+    .catch(function(err){ $('#erroLogin').textContent = err.message.indexOf('Senha') >= 0 ? 'Usuário ou senha incorretos.' : 'Não foi possível conectar. Verifique a internet.'; });
 };
 $('#sair').onclick = function(){ try{ sessionStorage.removeItem('gm_chave'); }catch(x){} location.reload(); };
 $('#recarregar').onclick = function(){ carregar().then(function(){ toast('Atualizado'); }); };
