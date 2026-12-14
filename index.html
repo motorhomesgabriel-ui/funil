@@ -14,29 +14,30 @@
 body{margin:0;font-family:'Atkinson Hyperlegible',Verdana,sans-serif;font-size:17px;color:var(--carvao);background:var(--off);line-height:1.45}
 h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;color:var(--petroleo);margin:0}
 button,input,select,textarea{font:inherit}
-.btn{min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid transparent;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
+.btn{min-height:46px;padding:10px 18px;border-radius:10px;border:2px solid transparent;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center;white-space:nowrap}
+.btn:disabled{opacity:.6;cursor:wait}
 .pri{background:var(--petroleo);color:#fff}.pri:hover{background:#0F313C}
 .verde{background:var(--serra);color:#fff}
 .zap{background:#1F7A4D;color:#fff}
 .cont{background:#fff;border-color:var(--petroleo);color:var(--petroleo)}
+.perigo{background:#fff;border-color:var(--verm);color:var(--verm)}
 .peq{min-height:38px;padding:6px 12px;font-size:.9rem}
 :focus-visible{outline:3px solid var(--dourado);outline-offset:2px}
 
 #login{min-height:100vh;display:grid;place-items:center;padding:20px}
 #login form{background:#fff;padding:36px;border-radius:20px;border:1px solid var(--linha);width:100%;max-width:420px;text-align:center}
-#login img{height:90px;margin:0 auto 12px;display:block}
-#login input{width:100%;min-height:54px;padding:10px 14px;border:2px solid #9AA6A9;border-radius:10px;margin:14px 0}
+#login input{width:100%;min-height:54px;padding:10px 14px;border:2px solid #9AA6A9;border-radius:10px;margin:6px 0 14px}
+#login label{font-weight:700;display:block;text-align:left}
 #login .btn{width:100%}
 #erroLogin{color:var(--verm);font-weight:700;min-height:1.4em}
 
 #app{display:none}
 header{background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:10}
-.barra{display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
-.barra img{height:48px}
-.abas{display:flex;gap:6px;margin-left:12px}
-.aba{background:transparent;border:none;padding:10px 16px;border-radius:10px;font-weight:700;color:var(--petroleo);cursor:pointer}
+.barra{display:flex;align-items:center;gap:14px;padding:10px 20px;flex-wrap:wrap}
+.abas{display:flex;gap:4px;flex-wrap:wrap}
+.aba{background:transparent;border:none;padding:10px 14px;border-radius:10px;font-weight:700;color:var(--petroleo);cursor:pointer}
 .aba[aria-selected=true]{background:var(--petroleo);color:#fff}
-.dir{margin-left:auto;display:flex;gap:8px;align-items:center}
+.dir{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:16px 20px}
 .kpi{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:12px 16px}
 .kpi b{display:block;font-size:1.7rem;color:var(--petroleo);line-height:1.1}
@@ -44,53 +45,90 @@ header{background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:
 .kpi.alerta b{color:var(--verm)}
 .filtros{display:flex;gap:10px;padding:0 20px 12px;flex-wrap:wrap;align-items:center}
 .filtros input,.filtros select{min-height:44px;padding:6px 12px;border:2px solid #C9C4B5;border-radius:10px;background:#fff}
-.filtros input{min-width:260px}
+.filtros input[type=search]{min-width:260px;flex:1;max-width:420px}
 .chip{border:2px solid var(--petroleo);background:#fff;color:var(--petroleo);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--petroleo);color:#fff}
 
-.kanban{display:grid;grid-template-columns:repeat(6,minmax(215px,1fr));gap:12px;padding:0 20px 40px;overflow-x:auto}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;padding:0 20px 40px;overflow-x:auto}
 .col{background:#E8E5DA;border-radius:14px;padding:10px;min-height:60vh;display:flex;flex-direction:column}
 .col.sobre{outline:3px dashed var(--serra);background:#E1EDE4}
-.col h3{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1rem;display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px;border-bottom:4px solid var(--c);margin-bottom:10px}
+.col h3{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px;border-bottom:4px solid var(--c);margin-bottom:10px}
 .col h3 small{background:#fff;border-radius:999px;padding:0 10px;font-size:.9rem}
 .cards{display:flex;flex-direction:column;gap:10px;flex:1}
 .lead{background:#fff;border-radius:12px;padding:12px;border-left:6px solid var(--c);cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.lead:active{cursor:grabbing}
 .lead .nome{font-weight:700;font-size:1.05rem;color:var(--petroleo)}
-.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;margin:4px 4px 4px 0}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;margin:3px 4px 3px 0;background:#EEE;color:#444}
 .t-comprar{background:#E3EEF1;color:var(--petroleo)}
 .t-vender{background:#F3E7C8;color:#6B5420}
-.t-duvida{background:#EEE;color:#444}
+.t-cat{background:#E6F2EA;color:#2F6B47}
 .atras{background:#FBE3E3;color:var(--verm)}
 .hoje{background:#FFF1CC;color:#7A5A00}
 .lead .info{font-size:.88rem;color:#444;margin:2px 0}
 .lead .acoes{display:flex;gap:6px;margin-top:8px}
 .lead .acoes .btn{flex:1;min-height:36px;padding:4px 6px;font-size:.85rem}
-.vazio{color:#777;font-size:.9rem;text-align:center;padding:20px 6px}
+.vazio{color:#777;font-size:.95rem;text-align:center;padding:20px 6px}
 
-/* Lista hoje / estoque */
-.secao{padding:20px}
+.secao{padding:0 20px 40px}
+.secao h2{margin:4px 0 12px}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
 th,td{padding:12px 14px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
 th{background:var(--petroleo);color:#fff;font-size:.9rem}
-tr:hover td{background:#FAF8F2}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#FAF8F2}
 
-/* Modal */
-dialog{border:none;border-radius:18px;padding:0;width:min(760px,96vw);max-height:92vh}
+.grade-est{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.mh{background:#fff;border:1px solid var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.mh .capa{aspect-ratio:16/10;background:#E6E2D6 center/cover no-repeat;position:relative}
+.mh .capa span{position:absolute;left:10px;top:10px}
+.mh .corpo{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mh .preco{font-size:1.3rem;font-weight:700;color:var(--petroleo)}
+.mh .acoes{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.mh .acoes .btn{flex:1}
+
+dialog{border:none;border-radius:18px;padding:0;width:min(820px,96vw);max-height:94vh}
 dialog::backdrop{background:rgba(21,24,27,.55)}
-.mh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:#fff;z-index:2}
+.mhd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:#fff;z-index:2}
 .mb{padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
 .mb .todo{grid-column:1/-1}
-.mb label{display:block;font-weight:700;font-size:.9rem;color:var(--petroleo);margin-bottom:4px}
-.mb input,.mb select,.mb textarea{width:100%;min-height:46px;padding:8px 12px;border:2px solid #C9C4B5;border-radius:10px;background:#fff}
-.mb textarea{min-height:80px}
+.mb label,.rot{display:block;font-weight:700;font-size:.92rem;color:var(--petroleo);margin-bottom:4px}
+.mb input,.mb select,.mb textarea{width:100%;min-height:48px;padding:8px 12px;border:2px solid #C9C4B5;border-radius:10px;background:#fff}
+.mb textarea{min-height:110px;resize:vertical}
 .mf{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--linha);position:sticky;bottom:0;background:#fff;flex-wrap:wrap}
-.hist{font-size:.9rem;background:var(--off);border-radius:10px;padding:10px 14px;max-height:160px;overflow:auto}
+.comvoz{position:relative}
+.comvoz textarea,.comvoz input{padding-right:58px}
+.mic{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;border:2px solid var(--petroleo);background:#fff;cursor:pointer;font-size:1.1rem}
+.mic.ouvindo{background:var(--verm);border-color:var(--verm);color:#fff;animation:pulsa 1s infinite}
+@keyframes pulsa{50%{opacity:.6}}
+.togs{display:flex;gap:8px;flex-wrap:wrap}
+.togs button{border:2px solid var(--serra);background:#fff;color:#2F6B47;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.togs button[aria-pressed=true]{background:var(--serra);color:#fff}
 .etapas-rapidas{display:flex;gap:6px;flex-wrap:wrap}
-.etapas-rapidas button{border:2px solid var(--c);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;color:var(--carvao)}
+.etapas-rapidas button{border:2px solid var(--c);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;color:var(--carvao);min-height:44px}
 .etapas-rapidas button[aria-pressed=true]{background:var(--c);color:#fff}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--carvao);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;display:none;z-index:99}
-@media (max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}.mb{grid-template-columns:1fr}.abas{margin-left:0}}
+.linha-tempo{background:var(--off);border-radius:12px;padding:6px 14px;max-height:260px;overflow:auto}
+.linha-tempo div{padding:8px 0;border-bottom:1px solid var(--linha);font-size:.95rem}
+.linha-tempo div:last-child{border-bottom:0}
+.linha-tempo small{color:#666;font-weight:700}
+.nota-nova{display:flex;gap:8px}
+.nota-nova .comvoz{flex:1}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.fotos .f{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#ddd center/cover no-repeat;border:3px solid transparent}
+.fotos .f.capa{border-color:var(--dourado)}
+.fotos .f .bt{position:absolute;bottom:4px;display:flex;gap:4px;left:4px;right:4px;justify-content:space-between}
+.fotos .f .bt button{width:34px;height:34px;border-radius:8px;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-weight:700}
+.fotos .f .selo{position:absolute;top:4px;left:4px;background:var(--dourado);color:var(--carvao);font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.add-foto{aspect-ratio:4/3;border:3px dashed var(--serra);border-radius:10px;display:grid;place-items:center;text-align:center;color:#2F6B47;font-weight:700;cursor:pointer;background:#fff;padding:8px}
+.add-foto input{display:none}
+.prog{font-weight:700;color:var(--serra);min-height:1.4em}
+.lista-int label{display:flex;gap:12px;align-items:flex-start;padding:12px;border-bottom:1px solid var(--linha);cursor:pointer}
+.lista-int input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--petroleo)}
+.lista-int .q{flex:1}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--carvao);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;display:none;z-index:99;max-width:90vw}
+#voz{position:fixed;inset:0;background:rgba(21,24,27,.7);display:none;place-items:center;z-index:50;padding:20px}
+#voz .caixa{background:#fff;border-radius:20px;padding:28px;max-width:560px;width:100%;text-align:center}
+#voz .grande{width:96px;height:96px;border-radius:50%;background:var(--verm);color:#fff;font-size:2.4rem;display:grid;place-items:center;margin:10px auto;animation:pulsa 1s infinite}
+#vozTxt{min-height:3em;font-size:1.1rem;margin:12px 0}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.mb{grid-template-columns:1fr}.dir{margin-left:0}}
 
 .marca{display:inline-flex;align-items:center;gap:.45em;text-decoration:none;color:#17414F;line-height:1}
 .marca svg{height:1em;width:auto;flex:none;font-size:var(--marca,72px)}
@@ -106,9 +144,9 @@ dialog::backdrop{background:rgba(21,24,27,.55)}
     <div style="text-align:center;margin-bottom:12px"><svg class="sb" style="height:90px;width:auto" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc3"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc3)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg></div>
     <h1 style="font-size:1.5rem">Funil de vendas</h1>
     <p>Gabriel Motorhomes</p>
-    <label for="usuario" style="font-weight:700;display:block;text-align:left">Usuário</label>
+    <label for="usuario">Usuário</label>
     <input id="usuario" autocomplete="username" autocapitalize="none" required>
-    <label for="senha" style="font-weight:700;display:block;text-align:left">Senha</label>
+    <label for="senha">Senha</label>
     <input id="senha" type="password" autocomplete="current-password" required>
     <button class="btn pri" type="submit">Entrar</button>
     <p id="erroLogin" role="alert"></p>
@@ -121,12 +159,14 @@ dialog::backdrop{background:rgba(21,24,27,.55)}
       <span style="--marca:46px"><span class="marca"><svg class="sb" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc4"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc4)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg><span class="nm"><b>Gabriel</b><small>MOTORHOMES</small></span></span></span>
       <div class="abas" role="tablist">
         <button class="aba" role="tab" aria-selected="true" data-aba="funil">Funil</button>
-        <button class="aba" role="tab" aria-selected="false" data-aba="agenda">Retornos</button>
+        <button class="aba" role="tab" aria-selected="false" data-aba="clientes">Clientes</button>
         <button class="aba" role="tab" aria-selected="false" data-aba="estoque">Estoque</button>
+        <button class="aba" role="tab" aria-selected="false" data-aba="agenda">Retornos</button>
       </div>
       <div class="dir">
-        <button class="btn verde" id="novoLead">+ Novo contato</button>
-        <button class="btn cont" id="recarregar" title="Atualizar">↻ Atualizar</button>
+        <button class="btn cont" id="cadVoz" title="Fale nome, telefone e cidade">🎤 Cadastrar por voz</button>
+        <button class="btn verde" id="novoCli">+ Novo cliente</button>
+        <button class="btn cont" id="recarregar" title="Atualizar">↻</button>
         <button class="btn cont" id="sair">Sair</button>
       </div>
     </div>
@@ -139,46 +179,68 @@ dialog::backdrop{background:rgba(21,24,27,.55)}
       <button class="chip" aria-pressed="true" data-tipo="">Todos</button>
       <button class="chip" aria-pressed="false" data-tipo="Quer comprar">Compradores</button>
       <button class="chip" aria-pressed="false" data-tipo="Quer vender">Vendedores</button>
-      <button class="chip" aria-pressed="false" data-tipo="Dúvida">Dúvidas</button>
-      <input id="busca" type="search" placeholder="Buscar por nome, telefone, cidade ou motorhome…">
+      <input id="busca" type="search" placeholder="Buscar nome, telefone, cidade, modelo…">
     </div>
     <div class="kanban" id="kanban"></div>
   </section>
 
-  <section id="v-agenda" class="secao" hidden>
-    <h2 style="margin-bottom:12px">Quem precisa de retorno</h2>
-    <p>Contatos com “Próximo contato” para hoje ou atrasado, e novos contatos ainda sem resposta.</p>
-    <div id="agenda"></div>
+  <section id="v-clientes" class="secao" hidden>
+    <div class="filtros" style="padding:0 0 12px">
+      <input id="buscaCli" type="search" placeholder="Buscar nome, telefone, cidade, história…">
+      <select id="fCat"><option value="">Procura qualquer tipo</option></select>
+      <select id="fValor"><option value="">Qualquer valor</option><option value="200000">Investe até R$ 200 mil ou mais</option><option value="350000">Investe R$ 350 mil ou mais</option><option value="500000">Investe R$ 500 mil ou mais</option><option value="800000">Investe R$ 800 mil ou mais</option></select>
+    </div>
+    <div id="tabClientes"></div>
   </section>
 
   <section id="v-estoque" class="secao" hidden>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px">
       <h2>Estoque de motorhomes</h2>
-      <button class="btn verde" id="novoVeiculo">+ Cadastrar motorhome</button>
+      <button class="btn verde" id="novoVeic">+ Cadastrar motorhome</button>
     </div>
-    <div id="tabEstoque"></div>
+    <div id="gradeEstoque" class="grade-est"></div>
+  </section>
+
+  <section id="v-agenda" class="secao" hidden>
+    <h2>Quem precisa de retorno</h2>
+    <p>Retornos marcados para hoje ou atrasados, e interessados que ainda não receberam resposta.</p>
+    <div id="agenda"></div>
   </section>
 </div>
 
-<dialog id="dLead"><form method="dialog" id="fLead"></form></dialog>
+<dialog id="dCli"><form method="dialog" id="fCli"></form></dialog>
 <dialog id="dVeic"><form method="dialog" id="fVeic"></form></dialog>
+<dialog id="dInt"><form method="dialog" id="fInt"></form></dialog>
+<div id="voz"><div class="caixa"><h2>Fale o cadastro</h2><p>Ex.: “Paulo da Silva, telefone 54 99999 1234, mora em Gramado, quer uma van até 300 mil”</p><div class="grande">🎤</div><div id="vozTxt"></div><button class="btn cont" id="vozParar" type="button">Concluir</button></div></div>
 <div id="toast" role="status"></div>
 
 <script>
 (function(){
 var C = window.GM_CONFIG, $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var ETAPAS = ['Novo contato','Em conversa','Visita / Avaliação','Proposta','Fechado','Perdido'];
-var COR = {'Novo contato':'#5B8FA3','Em conversa':'#C4A35A','Visita / Avaliação':'#4C8B63','Proposta':'#17414F','Fechado':'#2E7D4F','Perdido':'#9A9A9A'};
-var S = { chave:'', leads:[], estoque:[], hist:{}, tipo:'', busca:'' };
+var ETAPAS = ['Interessado','Follow-up','Fechamento','Perdido'];
+var COR = {'Interessado':'#5B8FA3','Follow-up':'#C4A35A','Fechamento':'#2E7D4F','Perdido':'#9A9A9A'};
+var CATS = ['Integral grande','Integral compacto','Capuchino','Van / Camper','4x4 / Off-road','Trailer'];
+var FAIXAS = [['','Não informado'],['200000','Até R$ 200 mil'],['350000','Até R$ 350 mil'],['500000','Até R$ 500 mil'],['800000','Até R$ 800 mil'],['2000000','Acima de R$ 800 mil']];
+var SITE = C.SITE_URL || 'https://motorhomesgabriel-ui.github.io/site/';
+var S = { chave:'', cli:[], est:[], hist:[], tipo:'', busca:'' };
 try { S.chave = sessionStorage.getItem('gm_chave') || ''; } catch(e){}
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
-function toast(t){ var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function(){ e.style.display = 'none'; }, 2600); }
+function toast(t){ var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function(){ e.style.display = 'none'; }, 3000); }
 function hojeISO(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
 function dataBR(s){ if (!s) return ''; var p = String(s).slice(0,10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : s; }
+function dataHoraBR(s){ if (!s) return ''; return dataBR(s) + (String(s).length > 10 ? ' ' + String(s).slice(11,16) : ''); }
 function fone(t){ var n = String(t || '').replace(/\D/g,''); if (n.length <= 11) n = '55' + n; return n; }
-function zap(l, msg){ return 'https://wa.me/' + fone(l['Telefone']) + '?text=' + encodeURIComponent(msg || ('Olá, ' + String(l['Nome']).split(' ')[0] + '! Aqui é da Gabriel Motorhomes.')); }
+function wa(c, msg){ return 'https://wa.me/' + fone(c['Telefone']) + '?text=' + encodeURIComponent(msg || ('Olá, ' + primeiro(c) + '! Aqui é da Gabriel Motorhomes.')); }
+function primeiro(c){ return String(c['Nome'] || '').split(' ')[0]; }
 function brl(n){ n = Number(n); return n > 0 ? n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}) : '—'; }
+function faixaTxt(v){ v = String(v || ''); var f = FAIXAS.filter(function(x){ return x[0] === v; })[0]; return f ? f[1] : (Number(v) > 0 ? 'Até ' + brl(v) : ''); }
+function cats(c){ return String(c['Interesses'] || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean); }
+function fotos(v){ return String(v['Fotos'] || '').split(/[\s,;]+/).filter(Boolean); }
+function fotoUrl(u, w){ u = String(u || ''); var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/); if (m) u = m[1]; if (/^[\w-]{20,}$/.test(u)) return 'https://lh3.googleusercontent.com/d/' + u + '=w' + (w || 600); return /^https?:\/\//.test(u) ? u : ''; }
+function linkMh(v){ return SITE + '#mh-' + encodeURIComponent(v['ID']); }
+function achaCli(id){ return S.cli.filter(function(c){ return String(c['ID']) === String(id); })[0]; }
+function achaVeic(id){ return S.est.filter(function(v){ return String(v['ID']) === String(id); })[0]; }
 
 function api(metodo, dados){
   if (metodo === 'GET') return fetch(C.API + '?' + new URLSearchParams(dados)).then(function(r){return r.json()});
@@ -190,7 +252,7 @@ function api(metodo, dados){
 function carregar(){
   return api('GET', {acao:'painel', chave:S.chave}).then(function(d){
     if (!d.ok) throw new Error(d.erro);
-    S.leads = d.leads; S.estoque = d.estoque;
+    S.cli = d.clientes || []; S.est = d.estoque || []; S.hist = d.historico || [];
     $('#login').style.display = 'none'; $('#app').style.display = 'block';
     desenhar();
   });
@@ -205,68 +267,113 @@ $('#sair').onclick = function(){ try{ sessionStorage.removeItem('gm_chave'); }ca
 $('#recarregar').onclick = function(){ carregar().then(function(){ toast('Atualizado'); }); };
 if (S.chave) carregar().catch(function(){ $('#login').style.display = 'grid'; });
 
-// Abas
+// Abas e filtros
 $$('.aba').forEach(function(b){ b.onclick = function(){
   $$('.aba').forEach(function(x){ x.setAttribute('aria-selected', x === b); });
-  ['funil','agenda','estoque'].forEach(function(v){ $('#v-' + v).hidden = v !== b.dataset.aba; });
+  ['funil','clientes','estoque','agenda'].forEach(function(v){ $('#v-' + v).hidden = v !== b.dataset.aba; });
 }; });
 $$('.chip').forEach(function(b){ b.onclick = function(){ $$('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); S.tipo = b.dataset.tipo; desenharKanban(); }; });
 $('#busca').oninput = function(){ S.busca = this.value.toLowerCase(); desenharKanban(); };
+$('#fCat').innerHTML += CATS.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
+['buscaCli','fCat','fValor'].forEach(function(id){ $('#' + id).oninput = desenharClientes; });
 
-function situacaoRetorno(l){
-  var p = String(l['Próximo contato'] || '').slice(0,10); if (!p || l['Etapa'] === 'Fechado' || l['Etapa'] === 'Perdido') return '';
+function retorno(c){
+  var p = String(c['Próximo contato'] || '').slice(0,10); if (!p || c['Etapa'] === 'Fechamento' || c['Etapa'] === 'Perdido') return '';
   var h = hojeISO(); return p < h ? 'atras' : (p === h ? 'hoje' : '');
 }
 
-function desenhar(){ desenharKpis(); desenharKanban(); desenharAgenda(); desenharEstoque(); }
+function desenhar(){ desenharKpis(); desenharKanban(); desenharClientes(); desenharEstoque(); desenharAgenda(); }
 
 function desenharKpis(){
-  var ativos = S.leads.filter(function(l){ return l['Etapa'] !== 'Fechado' && l['Etapa'] !== 'Perdido'; });
-  var novos = S.leads.filter(function(l){ return l['Etapa'] === 'Novo contato'; }).length;
-  var retorno = S.leads.filter(function(l){ return situacaoRetorno(l); }).length;
-  var fech = S.leads.filter(function(l){ return l['Etapa'] === 'Fechado'; }).length;
-  var perd = S.leads.filter(function(l){ return l['Etapa'] === 'Perdido'; }).length;
-  var disp = S.estoque.filter(function(v){ return v['Situação'] === 'Disponível'; }).length;
+  var n = function(et){ return S.cli.filter(function(c){ return c['Etapa'] === et; }).length; };
+  var ret = S.cli.filter(retorno).length;
+  var disp = S.est.filter(function(v){ return v['Situação'] === 'Disponível'; }).length;
   $('#kpis').innerHTML =
-    '<div class="kpi"><b>' + ativos.length + '</b><span>Negociações em andamento</span></div>' +
-    '<div class="kpi' + (novos ? ' alerta' : '') + '"><b>' + novos + '</b><span>Novos sem resposta</span></div>' +
-    '<div class="kpi' + (retorno ? ' alerta' : '') + '"><b>' + retorno + '</b><span>Retornos hoje/atrasados</span></div>' +
-    '<div class="kpi"><b>' + fech + '</b><span>Negócios fechados · ' + (fech + perd ? Math.round(fech * 100 / (fech + perd)) : 0) + '% de aproveitamento</span></div>' +
+    '<div class="kpi"><b>' + n('Interessado') + '</b><span>Interessados</span></div>' +
+    '<div class="kpi"><b>' + n('Follow-up') + '</b><span>Em follow-up</span></div>' +
+    '<div class="kpi' + (ret ? ' alerta' : '') + '"><b>' + ret + '</b><span>Retornos hoje/atrasados</span></div>' +
+    '<div class="kpi"><b>' + n('Fechamento') + '</b><span>Fechamentos</span></div>' +
     '<div class="kpi"><b>' + disp + '</b><span>Motorhomes disponíveis</span></div>';
 }
 
-function cardLead(l){
-  var t = l['Tipo'] === 'Quer vender' ? 't-vender' : (l['Tipo'] === 'Quer comprar' ? 't-comprar' : 't-duvida');
-  var r = situacaoRetorno(l);
-  var sobre = l['Tipo'] === 'Quer vender' ? l['Veículo oferecido (modelo/ano)'] : l['Motorhome de interesse'];
-  return '<div class="lead" draggable="true" data-id="' + esc(l['ID']) + '" style="--c:' + COR[l['Etapa']] + '">' +
-    '<div class="nome">' + esc(l['Nome']) + '</div>' +
-    '<span class="tag ' + t + '">' + esc(l['Tipo']) + '</span>' +
-    (r ? '<span class="tag ' + r + '">' + (r === 'atras' ? 'Retorno atrasado' : 'Retornar hoje') + '</span>' : '') +
-    (sobre ? '<div class="info">🚐 ' + esc(sobre) + '</div>' : '') +
-    (l['Cidade'] ? '<div class="info">📍 ' + esc(l['Cidade']) + '</div>' : '') +
-    (l['Próximo contato'] ? '<div class="info">📅 Retorno: ' + dataBR(l['Próximo contato']) + '</div>' : '') +
-    '<div class="acoes"><a class="btn zap" target="_blank" rel="noopener" href="' + esc(zap(l)) + '">WhatsApp</a>' +
-    '<button class="btn cont" data-abrir="' + esc(l['ID']) + '">Abrir</button>' +
-    (ETAPAS.indexOf(l['Etapa']) < 4 ? '<button class="btn pri" data-avancar="' + esc(l['ID']) + '" title="Avançar para a próxima etapa">▶</button>' : '') + '</div></div>';
+function tagsCli(c){
+  return cats(c).map(function(x){ return '<span class="tag t-cat">' + esc(x) + '</span>'; }).join('') +
+    (c['Valor até'] ? '<span class="tag">' + esc(faixaTxt(c['Valor até'])) + '</span>' : '');
 }
 
-function filtrados(){
-  return S.leads.filter(function(l){
-    if (S.tipo && l['Tipo'] !== S.tipo) return false;
-    if (!S.busca) return true;
-    return [l['Nome'],l['Telefone'],l['Cidade'],l['Motorhome de interesse'],l['Veículo oferecido (modelo/ano)']].join(' ').toLowerCase().indexOf(S.busca) >= 0;
+function cardCli(c){
+  var r = retorno(c), mh = achaVeic(String(c['Motorhome de interesse']).match(/MH-[\w-]+/) ? String(c['Motorhome de interesse']).match(/MH-[\w-]+/)[0] : '');
+  return '<div class="lead" draggable="true" data-id="' + esc(c['ID']) + '" style="--c:' + COR[c['Etapa']] + '">' +
+    '<div class="nome">' + esc(c['Nome']) + '</div>' +
+    (c['Tipo'] === 'Quer vender' ? '<span class="tag t-vender">Quer vender</span>' : '') + tagsCli(c) +
+    (r ? '<span class="tag ' + r + '">' + (r === 'atras' ? 'Retorno atrasado' : 'Retornar hoje') + '</span>' : '') +
+    ((mh || c['Motorhome de interesse']) ? '<div class="info">🚐 ' + esc(mh ? mh['Modelo'] : c['Motorhome de interesse']) + '</div>' : '') +
+    (c['Tipo'] === 'Quer vender' && c['Veículo oferecido'] ? '<div class="info">🔑 ' + esc(c['Veículo oferecido']) + '</div>' : '') +
+    (c['Cidade'] ? '<div class="info">📍 ' + esc(c['Cidade']) + '</div>' : '') +
+    (c['Próximo contato'] ? '<div class="info">📅 Retorno: ' + dataBR(c['Próximo contato']) + '</div>' : '') +
+    '<div class="acoes"><a class="btn zap" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a>' +
+    '<button type="button" class="btn cont" data-abrir="' + esc(c['ID']) + '">Abrir</button>' +
+    (ETAPAS.indexOf(c['Etapa']) < 2 ? '<button type="button" class="btn pri" data-avancar="' + esc(c['ID']) + '" title="Avançar etapa">▶</button>' : '') + '</div></div>';
+}
+
+function textoBusca(c){ return [c['Nome'],c['Telefone'],c['Cidade'],c['E-mail'],c['Motorhome de interesse'],c['Interesses'],c['Descrição'],c['Veículo oferecido']].join(' ').toLowerCase(); }
+
+function desenharKanban(){
+  var ls = S.cli.filter(function(c){ return (!S.tipo || c['Tipo'] === S.tipo) && (!S.busca || textoBusca(c).indexOf(S.busca) >= 0); });
+  $('#kanban').innerHTML = ETAPAS.map(function(et){
+    var d = ls.filter(function(c){ return (ETAPAS.indexOf(c['Etapa']) >= 0 ? c['Etapa'] : 'Interessado') === et; })
+      .sort(function(a,b){ return String(b['Atualizado em']).localeCompare(String(a['Atualizado em'])); });
+    return '<div class="col" data-etapa="' + et + '" style="--c:' + COR[et] + '"><h3>' + et + ' <small>' + d.length + '</small></h3><div class="cards">' +
+      (d.length ? d.map(cardCli).join('') : '<div class="vazio">Arraste um cliente para cá</div>') + '</div></div>';
+  }).join('');
+}
+
+function desenharClientes(){
+  var b = $('#buscaCli').value.toLowerCase(), cat = $('#fCat').value, val = Number($('#fValor').value || 0);
+  var ls = S.cli.filter(function(c){
+    if (b && textoBusca(c).indexOf(b) < 0) return false;
+    if (cat && cats(c).indexOf(cat) < 0) return false;
+    if (val && !(Number(c['Valor até']) >= val)) return false;
+    return true;
+  }).sort(function(a,b){ return String(a['Nome']).localeCompare(String(b['Nome'])); });
+  $('#tabClientes').innerHTML = ls.length ? '<table><thead><tr><th>Nome</th><th>Cidade</th><th>Procura</th><th>Etapa</th><th>Atualizado</th></tr></thead><tbody>' +
+    ls.map(function(c){ return '<tr data-abrir="' + esc(c['ID']) + '"><td><b>' + esc(c['Nome']) + '</b><br>' + esc(c['Telefone']) + '</td><td>' + esc(c['Cidade']) + '</td><td>' + (tagsCli(c) || '—') + '</td><td>' + esc(c['Etapa']) + '</td><td>' + dataBR(c['Atualizado em']) + '</td></tr>'; }).join('') +
+    '</tbody></table>' : '<p class="vazio">Nenhum cliente encontrado.</p>';
+}
+
+function compativeis(v){
+  var preco = Number(v['Preço']) || 0;
+  return S.cli.filter(function(c){
+    if (c['Etapa'] === 'Perdido' || c['Tipo'] === 'Quer vender') return false;
+    var porModelo = String(c['Motorhome de interesse']).indexOf(v['ID']) >= 0;
+    var porTipo = v['Categoria'] && cats(c).indexOf(v['Categoria']) >= 0;
+    var cabe = !c['Valor até'] || !preco || Number(c['Valor até']) >= preco;
+    return porModelo || (porTipo && cabe);
   });
 }
 
-function desenharKanban(){
-  var ls = filtrados();
-  $('#kanban').innerHTML = ETAPAS.map(function(et){
-    var d = ls.filter(function(l){ return (l['Etapa'] || 'Novo contato') === et; })
-      .sort(function(a,b){ return String(b['Atualizado em']).localeCompare(String(a['Atualizado em'])); });
-    return '<div class="col" data-etapa="' + et + '" style="--c:' + COR[et] + '"><h3>' + et + ' <small>' + d.length + '</small></h3><div class="cards">' +
-      (d.length ? d.map(cardLead).join('') : '<div class="vazio">Arraste um contato para cá</div>') + '</div></div>';
-  }).join('');
+function desenharEstoque(){
+  $('#gradeEstoque').innerHTML = S.est.length ? S.est.map(function(v){
+    var f = fotoUrl(fotos(v)[0], 600), n = compativeis(v).length;
+    return '<div class="mh"><div class="capa" style="' + (f ? 'background-image:url(\'' + esc(f) + '\')' : '') + '"><span class="tag">' + esc(v['Situação']) + (String(v['Publicar no site']).toUpperCase() === 'SIM' ? ' · no site' : ' · fora do site') + '</span></div>' +
+      '<div class="corpo"><span class="tag t-cat" style="align-self:flex-start">' + esc(v['Categoria'] || 'Sem categoria') + '</span><b>' + esc(v['Modelo']) + '</b>' +
+      '<span>' + esc(v['Ano'] || '') + (v['Km'] ? ' · ' + Number(v['Km']).toLocaleString('pt-BR') + ' km' : '') + ' · ' + fotos(v).length + ' foto(s)</span>' +
+      '<div class="preco">' + brl(v['Preço']) + '</div>' +
+      '<div class="acoes"><button type="button" class="btn cont" data-veic="' + esc(v['ID']) + '">Editar e fotos</button>' +
+      '<button type="button" class="btn pri" data-int="' + esc(v['ID']) + '">👥 ' + n + ' interessado' + (n === 1 ? '' : 's') + '</button></div></div></div>';
+  }).join('') : '<p class="vazio">Nenhum motorhome cadastrado.</p>';
+}
+
+function desenharAgenda(){
+  var ls = S.cli.filter(function(c){ return retorno(c) || (c['Etapa'] === 'Interessado' && !c['Próximo contato']); })
+    .sort(function(a,b){ return String(a['Próximo contato'] || '0').localeCompare(String(b['Próximo contato'] || '0')); });
+  $('#agenda').innerHTML = ls.length ? '<table><thead><tr><th>Nome</th><th>Etapa</th><th>Retorno</th><th>Procura</th><th></th></tr></thead><tbody>' +
+    ls.map(function(c){ var r = retorno(c);
+      return '<tr data-abrir="' + esc(c['ID']) + '"><td><b>' + esc(c['Nome']) + '</b><br>' + esc(c['Telefone']) + '</td><td>' + esc(c['Etapa']) + '</td>' +
+      '<td>' + (c['Próximo contato'] ? '<span class="tag ' + r + '">' + dataBR(c['Próximo contato']) + '</span>' : '<span class="tag atras">Responder</span>') + '</td>' +
+      '<td>' + (tagsCli(c) || esc(c['Motorhome de interesse'] || '')) + '</td>' +
+      '<td style="white-space:nowrap"><a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a></td></tr>';
+    }).join('') + '</tbody></table>' : '<p style="font-size:1.1rem">✅ Tudo em dia! Nenhum retorno pendente.</p>';
 }
 
 // Arrastar e soltar
@@ -277,117 +384,284 @@ document.addEventListener('drop', function(e){ var col = e.target.closest && e.t
 document.addEventListener('dragend', function(){ arrastando = null; $$('.col').forEach(function(x){ x.classList.remove('sobre'); }); });
 
 document.addEventListener('click', function(e){
-  var a = e.target.closest('[data-abrir]'); if (a) return abrirLead(a.dataset.abrir);
-  var v = e.target.closest('[data-avancar]'); if (v){ var l = acha(v.dataset.avancar); return mover(l['ID'], ETAPAS[ETAPAS.indexOf(l['Etapa']) + 1]); }
-  var ve = e.target.closest('[data-veic]'); if (ve) return abrirVeiculo(ve.dataset.veic);
+  if (e.target.closest('a')) return;
+  var a = e.target.closest('[data-abrir]'); if (a) return abrirCli(a.dataset.abrir);
+  var v = e.target.closest('[data-avancar]'); if (v){ var c = achaCli(v.dataset.avancar); return mover(c['ID'], ETAPAS[ETAPAS.indexOf(c['Etapa']) + 1]); }
+  var ve = e.target.closest('[data-veic]'); if (ve) return abrirVeic(ve.dataset.veic);
+  var it = e.target.closest('[data-int]'); if (it) return abrirInteressados(it.dataset.int);
 });
 
-function acha(id){ return S.leads.filter(function(l){ return String(l['ID']) === String(id); })[0]; }
-
 function mover(id, etapa){
-  var l = acha(id); if (!l || l['Etapa'] === etapa) return;
-  var antes = l['Etapa']; l['Etapa'] = etapa; l['Atualizado em'] = new Date().toISOString();
+  var c = achaCli(id); if (!c || c['Etapa'] === etapa) return;
+  var antes = c['Etapa']; c['Etapa'] = etapa; c['Atualizado em'] = new Date().toISOString();
   desenhar();
-  api('POST', {acao:'atualizarLead', id:id, campos:{'Etapa':etapa}}).then(function(){ toast(l['Nome'] + ' → ' + etapa); })
-    .catch(function(err){ l['Etapa'] = antes; desenhar(); alert('Não foi possível salvar: ' + err.message); });
+  api('POST', {acao:'atualizarCliente', id:id, campos:{'Etapa':etapa}}).then(function(){ toast(c['Nome'] + ' → ' + etapa); })
+    .catch(function(err){ c['Etapa'] = antes; desenhar(); alert('Não foi possível salvar: ' + err.message); });
 }
 
-var CAMPOS_LEAD = [
-  ['Nome','text'],['Telefone','tel'],['Cidade','text'],['Tipo','sel:Quer comprar|Quer vender|Dúvida'],
-  ['Motorhome de interesse','text'],['Orçamento','text'],
-  ['Veículo oferecido (modelo/ano)','text'],['Km do veículo oferecido','text'],['Valor pretendido','text'],
-  ['Melhor horário','text'],['Próximo contato','date'],['Origem','sel:Site|WhatsApp|Telefone|Indicação|Visita na loja|Redes sociais|Outro'],
-  ['Mensagem','area'],['Observações','area']
-];
+// Ditado por voz
+var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+function ditar(alvo, botao){
+  if (!Rec) return alert('O ditado por voz funciona no Google Chrome (computador ou celular).');
+  if (botao._rec){ botao._rec.stop(); return; }
+  var r = new Rec(); r.lang = 'pt-BR'; r.continuous = true; r.interimResults = false;
+  botao._rec = r; botao.classList.add('ouvindo');
+  r.onresult = function(ev){ for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) {
+    var t = ev.results[i][0].transcript.trim(); alvo.value = (alvo.value ? alvo.value.replace(/\s*$/, ' ') : '') + t.charAt(0).toUpperCase() + t.slice(1) + '.'; } };
+  r.onend = function(){ botao._rec = null; botao.classList.remove('ouvindo'); };
+  r.onerror = function(ev){ if (ev.error === 'not-allowed') alert('Permita o uso do microfone para ditar.'); };
+  r.start();
+}
+document.addEventListener('click', function(e){ var m = e.target.closest('.mic'); if (m){ e.preventDefault(); ditar($('#' + m.dataset.alvo), m); } });
+function comVoz(html, id){ return '<div class="comvoz">' + html + '<button type="button" class="mic" data-alvo="' + id + '" title="Ditar por voz" aria-label="Ditar por voz">🎤</button></div>'; }
 
-function campoHTML(nome, tipo, valor, id){
-  var v = valor == null ? '' : valor, cl = /area/.test(tipo) || nome === 'Descrição' ? ' todo' : '';
-  var h = '<div class="' + cl + '"><label for="' + id + '">' + esc(nome) + '</label>';
-  if (tipo.indexOf('sel:') === 0){
-    var ops = tipo.slice(4).split('|');
-    h += '<select id="' + id + '" name="' + esc(nome) + '">' + ops.map(function(o){ return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
-  } else if (tipo === 'area') h += '<textarea id="' + id + '" name="' + esc(nome) + '">' + esc(v) + '</textarea>';
-  else h += '<input id="' + id + '" type="' + tipo + '" name="' + esc(nome) + '" value="' + esc(tipo === 'date' ? String(v).slice(0,10) : v) + '">';
-  return h + '</div>';
+// Cadastro por voz
+$('#cadVoz').onclick = function(){
+  if (!Rec) return alert('O cadastro por voz funciona no Google Chrome (computador ou celular).');
+  var r = new Rec(), txt = ''; r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true;
+  $('#voz').style.display = 'grid'; $('#vozTxt').textContent = 'Pode falar…';
+  r.onresult = function(ev){ var fin = '', tmp = ''; for (var i = 0; i < ev.results.length; i++) { if (ev.results[i].isFinal) fin += ev.results[i][0].transcript + ' '; else tmp += ev.results[i][0].transcript; } txt = fin; $('#vozTxt').textContent = fin + tmp; };
+  r.onend = function(){ $('#voz').style.display = 'none'; if (txt.trim()) abrirCli(null, interpretar(txt)); };
+  r.onerror = function(ev){ if (ev.error === 'not-allowed') alert('Permita o uso do microfone.'); };
+  $('#vozParar').onclick = function(){ r.stop(); };
+  r.start();
+};
+function cap(s){ return s.toLowerCase().split(' ').map(function(w, i){ return (i && /^(da|de|do|das|dos|e)$/.test(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1); }).join(' '); }
+function interpretar(t){
+  t = t.replace(/\s+/g, ' ').trim();
+  var o = { 'Descrição': t.charAt(0).toUpperCase() + t.slice(1) };
+  var tel = t.match(/(\d[\d\s.\-]{8,}\d)/); if (tel) o['Telefone'] = tel[1].replace(/\D/g, '');
+  var nome = t.replace(/^(cadastr\w*|novo cliente|cliente)\s*(para mim|pra mim|o|a)?\s*/i, '').split(/,|\btelefone\b|\bfone\b|\bcelular\b|\bwhats\w*\b|\d/i)[0].trim();
+  if (nome) o['Nome'] = cap(nome);
+  var cid = t.match(/\b(?:mora em|mora no|mora na|é de|cidade de|cidade)\s+([A-Za-zÀ-ú]+(?:\s+(?:do|da|de|dos|das)?\s*[A-ZÀ-Ú][A-Za-zÀ-ú]+)*)/);
+  if (cid) o['Cidade'] = cap(cid[1]);
+  var mail = t.replace(/\s+arroba\s+/gi, '@').replace(/\s+ponto\s+/gi, '.').match(/[\w.\-]+@[\w\-]+\.[\w.]+/); if (mail) o['E-mail'] = mail[0].toLowerCase();
+  var low = t.toLowerCase(), it = [];
+  if (/integral/.test(low)) it.push(/compact|pequen/.test(low) ? 'Integral compacto' : 'Integral grande');
+  if (/capuchino/.test(low)) it.push('Capuchino');
+  if (/\bvan\b|camper/.test(low)) it.push('Van / Camper');
+  if (/4\s?x\s?4|quatro por quatro|off.?road/.test(low)) it.push('4x4 / Off-road');
+  if (/trailer|reboque/.test(low)) it.push('Trailer');
+  o['Interesses'] = it.join(', ');
+  var val = low.match(/at[ée]\s+(\d+(?:[.,]\d+)?)\s*(mil|milh)/);
+  if (val) { var n = parseFloat(val[1].replace(',', '.')) * (val[2] === 'mil' ? 1000 : 1000000); var f = FAIXAS.filter(function(x){ return Number(x[0]) >= n; })[0]; o['Valor até'] = f ? f[0] : String(n); }
+  return o;
 }
 
-function abrirLead(id){
-  var novo = !id, l = novo ? {'Tipo':'Quer comprar','Etapa':'Novo contato','Origem':'WhatsApp'} : acha(id);
-  var f = $('#fLead');
-  f.innerHTML = '<div class="mh"><h2 style="font-size:1.3rem">' + (novo ? 'Novo contato' : esc(l['Nome'])) + '</h2><button class="btn cont peq" value="x" type="button" id="fecharL">Fechar ✕</button></div>' +
-    '<div class="mb">' +
-    (novo ? '' : '<div class="todo"><label>Etapa</label><div class="etapas-rapidas">' + ETAPAS.map(function(et){ return '<button type="button" data-et="' + et + '" style="--c:' + COR[et] + '" aria-pressed="' + (et === l['Etapa']) + '">' + et + '</button>'; }).join('') + '</div></div>') +
-    CAMPOS_LEAD.map(function(c, i){ return campoHTML(c[0], c[1], l[c[0]], 'cl' + i); }).join('') +
-    (novo ? '' : '<div class="todo"><label for="nota">Anotação do atendimento <span style="font-weight:400">(vai para o histórico)</span></label><input id="nota" placeholder="Ex.: Liguei, pediu fotos do banheiro"></div>') +
-    (novo ? '' : '<div class="todo"><label>Contato</label><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn zap" target="_blank" rel="noopener" href="' + esc(zap(l)) + '">Abrir WhatsApp</a><a class="btn cont" href="tel:+' + fone(l['Telefone']) + '">Ligar</a>' +
-      '<span style="align-self:center;color:#555;font-size:.9rem">Entrou em ' + dataBR(l['Data']) + ' · ' + esc(l['Origem'] || '') + '</span></div></div>') +
-    '</div><div class="mf"><button type="button" class="btn cont" id="cancL">Cancelar</button><button type="button" class="btn pri" id="salvarL">Salvar</button></div>';
-  var etapaSel = l['Etapa'];
+// Modal de cliente
+function abrirCli(id, pre){
+  var novo = !id, c = novo ? Object.assign({'Tipo':'Quer comprar','Etapa':'Interessado','Origem':'WhatsApp'}, pre || {}) : achaCli(id);
+  if (!c) return;
+  var selCats = cats(c);
+  var opVeic = '<option value="">—</option>' + S.est.filter(function(v){ return v['Situação'] !== 'Vendido'; }).map(function(v){
+    var val = v['Modelo'] + ' (' + v['ID'] + ')'; return '<option value="' + esc(val) + '"' + (String(c['Motorhome de interesse']).indexOf(v['ID']) >= 0 ? ' selected' : '') + '>' + esc(v['Modelo']) + ' — ' + brl(v['Preço']) + '</option>'; }).join('');
+  var mhLivre = c['Motorhome de interesse'] && !/MH-/.test(c['Motorhome de interesse']) ? c['Motorhome de interesse'] : '';
+  var hist = novo ? [] : S.hist.filter(function(h){ return String(h['Cliente ID']) === String(c['ID']); }).reverse();
+  var f = $('#fCli');
+  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.3rem">' + (novo ? 'Novo cliente' : esc(c['Nome'])) + '</h2><button class="btn cont peq" type="button" id="xCli">Fechar ✕</button></div><div class="mb">' +
+    (novo ? '' : '<div class="todo"><span class="rot">Etapa do funil</span><div class="etapas-rapidas">' + ETAPAS.map(function(et){ return '<button type="button" data-et="' + et + '" style="--c:' + COR[et] + '" aria-pressed="' + (et === c['Etapa']) + '">' + et + '</button>'; }).join('') + '</div></div>') +
+    '<div><label for="cNome">Nome *</label><input id="cNome" value="' + esc(c['Nome']) + '" autocomplete="off"></div>' +
+    '<div><label for="cTel">Telefone / WhatsApp *</label><input id="cTel" type="tel" value="' + esc(c['Telefone']) + '"></div>' +
+    '<div><label for="cCid">Cidade</label><input id="cCid" value="' + esc(c['Cidade']) + '"></div>' +
+    '<div><label for="cMail">E-mail</label><input id="cMail" type="email" value="' + esc(c['E-mail']) + '"></div>' +
+    '<div class="todo"><span class="rot">Procura</span><div class="togs" id="cCats">' + CATS.map(function(x){ return '<button type="button" aria-pressed="' + (selCats.indexOf(x) >= 0) + '">' + esc(x) + '</button>'; }).join('') + '</div></div>' +
+    '<div><label for="cValor">Investe até</label><select id="cValor">' + FAIXAS.map(function(x){ return '<option value="' + x[0] + '"' + (String(c['Valor até'] || '') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="cMh">Motorhome de interesse</label><select id="cMh">' + opVeic + '</select></div>' +
+    '<div><label for="cTipo">Tipo</label><select id="cTipo">' + ['Quer comprar','Quer vender','Dúvida'].map(function(x){ return '<option' + (x === c['Tipo'] ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="cVeic">Veículo que quer vender</label><input id="cVeic" value="' + esc(c['Veículo oferecido']) + '" placeholder="Modelo, ano, km, valor"></div>' +
+    '<div><label for="cProx">Próximo retorno</label><input id="cProx" type="date" value="' + esc(String(c['Próximo contato'] || '').slice(0,10)) + '"></div>' +
+    '<div><label for="cOrig">Como chegou</label><select id="cOrig">' + ['Site','WhatsApp','Telefone','Indicação','Visita na loja','Instagram','Feira / evento','Outro'].map(function(x){ return '<option' + (x === c['Origem'] ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' +
+    '<div class="todo"><label for="cDesc">História do cliente <span style="font-weight:400">(quem é, família, amigos em comum, o que conversaram…)</span></label>' + comVoz('<textarea id="cDesc">' + esc(c['Descrição']) + (mhLivre ? '\nInteresse: ' + esc(mhLivre) : '') + '</textarea>', 'cDesc') + '</div>' +
+    (novo ? '' :
+      '<div class="todo"><span class="rot">Andamento</span><div class="nota-nova">' + comVoz('<input id="cNota" placeholder="Ex.: Liguei, vai ver o motorhome sábado">', 'cNota') + '<button type="button" class="btn verde" id="addNota">Anotar</button></div>' +
+      '<div class="linha-tempo" style="margin-top:8px">' + (hist.length ? hist.map(function(h){ return '<div><small>' + dataHoraBR(h['Data']) + ' · ' + esc(h['Tipo']) + '</small><br>' + (h['Para'] && h['Tipo'] === 'Etapa' ? 'Etapa: ' + esc(h['De'] || '—') + ' → <b>' + esc(h['Para']) + '</b> ' : '') + esc(h['Nota']) + '</div>'; }).join('') : '<div>Sem anotações ainda.</div>') + '</div></div>' +
+      '<div class="todo"><span class="rot">Contato</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn zap" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a><a class="btn cont" href="tel:+' + fone(c['Telefone']) + '">Ligar</a>' +
+      (c['E-mail'] ? '<a class="btn cont" href="mailto:' + esc(c['E-mail']) + '">E-mail</a>' : '') +
+      '<select id="cEnviar" style="width:auto;flex:1;min-width:200px"><option value="">Enviar um motorhome…</option>' + S.est.filter(function(v){ return v['Situação'] !== 'Vendido'; }).map(function(v){ return '<option value="' + esc(v['ID']) + '">' + esc(v['Modelo']) + '</option>'; }).join('') + '</select>' +
+      '</div><p style="margin:8px 0 0;color:#555;font-size:.9rem">Entrou em ' + dataBR(c['Data']) + ' · ' + esc(c['Origem'] || '') + '</p></div>') +
+    '</div><div class="mf"><button type="button" class="btn cont" id="cancCli">Cancelar</button><button type="button" class="btn pri" id="salvarCli">Salvar</button></div>';
+  var etapaSel = c['Etapa'];
   $$('.etapas-rapidas button', f).forEach(function(b){ b.onclick = function(){ etapaSel = b.dataset.et; $$('.etapas-rapidas button', f).forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); }; });
-  $('#fecharL').onclick = $('#cancL').onclick = function(){ $('#dLead').close(); };
-  $('#salvarL').onclick = function(){
-    var campos = {}; CAMPOS_LEAD.forEach(function(c, i){ campos[c[0]] = $('#cl' + i).value; });
+  $$('#cCats button', f).forEach(function(b){ b.onclick = function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }; });
+  $('#xCli').onclick = $('#cancCli').onclick = function(){ $('#dCli').close(); };
+  if (!novo) {
+    $('#addNota').onclick = function(){
+      var t = $('#cNota').value.trim(); if (!t) return;
+      var bt = this; bt.disabled = true;
+      api('POST', {acao:'anotar', id:c['ID'], nota:t}).then(function(){
+        S.hist.push({'Data': new Date().toISOString().slice(0,16), 'Cliente ID': c['ID'], 'Tipo':'Anotação', 'Nota': t});
+        toast('Anotado'); abrirCli(c['ID']);
+      }).catch(function(err){ alert(err.message); bt.disabled = false; });
+    };
+    $('#cEnviar').onchange = function(){ var v = achaVeic(this.value); if (v) enviarMotorhome(v, [c]); this.value = ''; };
+  }
+  $('#salvarCli').onclick = function(){
+    var campos = {'Nome':$('#cNome').value.trim(),'Telefone':$('#cTel').value.trim(),'Cidade':$('#cCid').value.trim(),'E-mail':$('#cMail').value.trim(),
+      'Interesses': $$('#cCats button[aria-pressed=true]', f).map(function(b){ return b.textContent; }).join(', '),
+      'Valor até':$('#cValor').value,'Motorhome de interesse':$('#cMh').value,'Tipo':$('#cTipo').value,'Veículo oferecido':$('#cVeic').value.trim(),
+      'Próximo contato':$('#cProx').value,'Origem':$('#cOrig').value,'Descrição':$('#cDesc').value.trim()};
     if (!campos['Nome'] || !campos['Telefone']) return alert('Preencha nome e telefone.');
     var bt = this; bt.disabled = true; bt.textContent = 'Salvando…';
-    var p;
-    if (novo) p = api('POST', {acao:'novoLead', nome:campos['Nome'], telefone:campos['Telefone'], cidade:campos['Cidade'], tipo:campos['Tipo'],
-      interesse:campos['Motorhome de interesse'], orcamento:campos['Orçamento'], veiculo:campos['Veículo oferecido (modelo/ano)'],
-      km:campos['Km do veículo oferecido'], valor:campos['Valor pretendido'], mensagem:campos['Mensagem'], horario:campos['Melhor horário'], origem:campos['Origem']})
-      .then(function(r){ var extra = {}; if (campos['Próximo contato']) extra['Próximo contato'] = campos['Próximo contato']; if (campos['Observações']) extra['Observações'] = campos['Observações'];
-        return Object.keys(extra).length ? api('POST', {acao:'atualizarLead', id:r.id, campos:extra}) : r; });
-    else { campos['Etapa'] = etapaSel; p = api('POST', {acao:'atualizarLead', id:l['ID'], campos:campos, nota:$('#nota').value}); }
-    p.then(function(){ $('#dLead').close(); toast('Salvo'); return carregar(); })
+    var p = novo
+      ? api('POST', {acao:'novoCliente', nome:campos['Nome'], telefone:campos['Telefone'], cidade:campos['Cidade'], email:campos['E-mail'], tipo:campos['Tipo'],
+          interesses:campos['Interesses'], valorAte:campos['Valor até'], interesse:campos['Motorhome de interesse'], descricao:campos['Descrição'],
+          veiculo:campos['Veículo oferecido'], proximo:campos['Próximo contato'], origem:campos['Origem']})
+      : (campos['Etapa'] = etapaSel, api('POST', {acao:'atualizarCliente', id:c['ID'], campos:campos}));
+    p.then(function(){ $('#dCli').close(); toast('Salvo'); return carregar(); })
      .catch(function(err){ alert('Não foi possível salvar: ' + err.message); bt.disabled = false; bt.textContent = 'Salvar'; });
   };
-  $('#dLead').showModal();
+  if (!$('#dCli').open) $('#dCli').showModal();
 }
-$('#novoLead').onclick = function(){ abrirLead(null); };
+$('#novoCli').onclick = function(){ abrirCli(null); };
 
-function desenharAgenda(){
-  var h = hojeISO();
-  var ls = S.leads.filter(function(l){ return situacaoRetorno(l) || l['Etapa'] === 'Novo contato'; })
-    .sort(function(a,b){ return String(a['Próximo contato'] || '0').localeCompare(String(b['Próximo contato'] || '0')); });
-  $('#agenda').innerHTML = ls.length ? '<table><thead><tr><th>Nome</th><th>Tipo</th><th>Etapa</th><th>Retorno</th><th>Sobre</th><th></th></tr></thead><tbody>' +
-    ls.map(function(l){ var r = situacaoRetorno(l);
-      return '<tr><td><b>' + esc(l['Nome']) + '</b><br>' + esc(l['Telefone']) + '</td><td>' + esc(l['Tipo']) + '</td><td>' + esc(l['Etapa']) + '</td>' +
-      '<td>' + (l['Próximo contato'] ? '<span class="tag ' + r + '">' + dataBR(l['Próximo contato']) + '</span>' : '<span class="tag atras">Responder</span>') + '</td>' +
-      '<td>' + esc(l['Motorhome de interesse'] || l['Veículo oferecido (modelo/ano)'] || l['Mensagem'] || '') + '</td>' +
-      '<td style="white-space:nowrap"><a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(zap(l)) + '">WhatsApp</a> <button class="btn cont peq" data-abrir="' + esc(l['ID']) + '">Abrir</button></td></tr>';
-    }).join('') + '</tbody></table>' : '<p style="font-size:1.1rem">✅ Tudo em dia! Nenhum retorno pendente.</p>';
+// Envio de motorhome (WhatsApp um a um, e-mail em lote)
+function msgPadrao(v){ return 'Chegou um motorhome que combina com o que você procura: ' + v['Modelo'] + (v['Ano'] ? ' ' + v['Ano'] : '') + ', ' + brl(v['Preço']) + '.'; }
+function enviarMotorhome(v, lista){
+  abrirInteressados(v['ID'], lista);
 }
 
-var CAMPOS_V = [['Modelo','text'],['Situação','sel:Disponível|Reservado|Vendido'],['Publicar no site','sel:SIM|NÃO'],['Destaque','sel:NÃO|SIM'],
-  ['Ano','number'],['Km','number'],['Lugares para dormir','number'],['Comprimento (m)','text'],['Combustível','sel:Diesel|Gasolina|Flex'],['Câmbio','sel:Manual|Automático'],
-  ['Preço','number'],['Origem','sel:Próprio|Consignado'],['Foto (link)','url'],['Descrição','area']];
-
-function desenharEstoque(){
-  $('#tabEstoque').innerHTML = S.estoque.length ? '<table><thead><tr><th>Cód.</th><th>Modelo</th><th>Ano</th><th>Km</th><th>Preço</th><th>Situação</th><th>No site</th><th></th></tr></thead><tbody>' +
-    S.estoque.map(function(v){
-      var interessados = S.leads.filter(function(l){ return String(l['Motorhome de interesse']).indexOf(v['ID']) >= 0; }).length;
-      return '<tr><td>' + esc(v['ID']) + '</td><td><b>' + esc(v['Modelo']) + '</b>' + (interessados ? '<br><span class="tag t-comprar">' + interessados + ' interessado(s)</span>' : '') + '</td><td>' + esc(v['Ano']) + '</td><td>' + (Number(v['Km']) || 0).toLocaleString('pt-BR') + '</td>' +
-      '<td>' + brl(v['Preço']) + '</td><td>' + esc(v['Situação']) + '</td><td>' + esc(v['Publicar no site']) + '</td><td><button class="btn cont peq" data-veic="' + esc(v['ID']) + '">Editar</button></td></tr>';
-    }).join('') + '</tbody></table>' : '<p>Nenhum motorhome cadastrado.</p>';
-}
-
-function abrirVeiculo(id){
-  var v = id ? S.estoque.filter(function(x){ return String(x['ID']) === String(id); })[0] : {'Situação':'Disponível','Publicar no site':'SIM','Destaque':'NÃO','Origem':'Próprio'};
-  var f = $('#fVeic');
-  f.innerHTML = '<div class="mh"><h2 style="font-size:1.3rem">' + (id ? esc(v['Modelo']) : 'Cadastrar motorhome') + '</h2><button class="btn cont peq" type="button" id="fecharV">Fechar ✕</button></div><div class="mb">' +
-    CAMPOS_V.map(function(c, i){ return campoHTML(c[0], c[1], v[c[0]], 'cv' + i); }).join('') +
-    '<p class="todo" style="font-size:.9rem;color:#555;margin:0">Foto: cole o link de uma imagem. Do Google Drive, deixe o arquivo como “Qualquer pessoa com o link pode ver”.</p>' +
-    '</div><div class="mf"><button type="button" class="btn cont" id="cancV">Cancelar</button><button type="button" class="btn pri" id="salvarV">Salvar</button></div>';
-  $('#fecharV').onclick = $('#cancV').onclick = function(){ $('#dVeic').close(); };
-  $('#salvarV').onclick = function(){
-    var d = {}; if (id) d['ID'] = id;
-    CAMPOS_V.forEach(function(c, i){ d[c[0]] = $('#cv' + i).value; });
-    if (!d['Modelo']) return alert('Informe o modelo.');
-    var bt = this; bt.disabled = true; bt.textContent = 'Salvando…';
-    api('POST', {acao:'salvarVeiculo', veiculo:d}).then(function(){ $('#dVeic').close(); toast('Motorhome salvo'); return carregar(); })
-      .catch(function(err){ alert('Não foi possível salvar: ' + err.message); bt.disabled = false; bt.textContent = 'Salvar'; });
+function abrirInteressados(vid, listaFixa){
+  var v = achaVeic(vid); if (!v) return;
+  var ls = listaFixa || compativeis(v);
+  var f = $('#fInt');
+  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.2rem">Enviar: ' + esc(v['Modelo']) + '</h2><button class="btn cont peq" type="button" id="xInt">Fechar ✕</button></div>' +
+    '<div class="mb"><div class="todo">' + (listaFixa ? '' : '<p style="margin:0 0 8px">Clientes que procuram <b>' + esc(v['Categoria'] || 'este tipo') + '</b> e cabem no valor (' + brl(v['Preço']) + '), ou que marcaram este motorhome.</p>') +
+    '<label for="iMsg">Mensagem</label><textarea id="iMsg">' + esc(msgPadrao(v)) + '</textarea>' +
+    '<p style="margin:6px 0 0;color:#555;font-size:.9rem">O link com todas as fotos vai junto: ' + esc(linkMh(v)) + '</p></div>' +
+    '<div class="todo lista-int">' + (ls.length ? ls.map(function(c){
+      var motivo = String(c['Motorhome de interesse']).indexOf(v['ID']) >= 0 ? 'Marcou este motorhome' : 'Procura ' + esc(v['Categoria']) + (c['Valor até'] ? ' · ' + esc(faixaTxt(c['Valor até'])) : '');
+      return '<label><input type="checkbox" value="' + esc(c['ID']) + '" checked' + (c['E-mail'] ? '' : ' data-semmail="1"') + '><span class="q"><b>' + esc(c['Nome']) + '</b> · ' + esc(c['Cidade'] || '') + '<br><small>' + motivo + ' · ' + (c['E-mail'] ? esc(c['E-mail']) : 'sem e-mail') + '</small></span>' +
+        '<a class="btn zap peq" target="_blank" rel="noopener" data-zap="' + esc(c['ID']) + '" href="#">WhatsApp</a></label>';
+    }).join('') : '<p class="vazio">Nenhum cliente compatível ainda. Marque o que cada cliente procura no cadastro.</p>') + '</div></div>' +
+    '<div class="mf"><span class="prog" id="iProg" style="margin-right:auto"></span><button type="button" class="btn pri" id="iMail"' + (ls.some(function(c){ return c['E-mail']; }) ? '' : ' disabled') + '>✉ Enviar e-mail aos marcados</button></div>';
+  $('#xInt').onclick = function(){ $('#dInt').close(); };
+  $$('[data-zap]', f).forEach(function(a){
+    a.onclick = function(e){
+      var c = achaCli(a.dataset.zap);
+      a.href = wa(c, 'Olá, ' + primeiro(c) + '! ' + $('#iMsg').value + '\n\nVeja as fotos: ' + linkMh(v));
+      api('POST', {acao:'anotar', id:c['ID'], tipo:'WhatsApp', nota:'Enviado ' + v['Modelo'] + ' (' + v['ID'] + ')'}).catch(function(){});
+      S.hist.push({'Data': new Date().toISOString().slice(0,16), 'Cliente ID': c['ID'], 'Tipo':'WhatsApp', 'Nota':'Enviado ' + v['Modelo']});
+      a.textContent = '✓ Enviado';
+    };
+  });
+  $('#iMail').onclick = function(){
+    var ids = $$('.lista-int input:checked', f).filter(function(i){ return !i.dataset.semmail; }).map(function(i){ return i.value; });
+    if (!ids.length) return alert('Nenhum cliente marcado tem e-mail.');
+    if (!confirm('Enviar e-mail para ' + ids.length + ' cliente(s)?')) return;
+    var bt = this; bt.disabled = true; $('#iProg').textContent = 'Enviando…';
+    api('POST', {acao:'enviarEmail', veiculoId:v['ID'], clientes:ids, mensagem:$('#iMsg').value}).then(function(r){
+      $('#iProg').textContent = '✓ ' + r.enviados + ' e-mail(s) enviado(s)'; carregar();
+    }).catch(function(err){ $('#iProg').textContent = ''; alert(err.message); bt.disabled = false; });
   };
-  $('#dVeic').showModal();
+  if (!$('#dInt').open) $('#dInt').showModal();
 }
-$('#novoVeiculo').onclick = function(){ abrirVeiculo(null); };
+
+// Marca d'água e redimensionamento das fotos
+function marcaDagua(ctx, W, H){
+  var s = Math.max(W, H) / 1600, L = 150 * s, x0 = W - L - 330 * s - 30 * s, y0 = H - L - 30 * s;
+  ctx.save(); ctx.globalAlpha = .72;
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; var pad = 14 * s;
+  if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x0 - pad, y0 - pad, L + 330 * s + pad * 2, L + pad * 2, 18 * s); ctx.fill(); } else ctx.fillRect(x0 - pad, y0 - pad, L + 330 * s + pad * 2, L + pad * 2);
+  ctx.globalAlpha = .9;
+  ctx.translate(x0, y0); ctx.scale(L / 565, L / 565);
+  ctx.lineWidth = 56; ctx.strokeStyle = '#17414F'; ctx.stroke(new Path2D('M443.5 141.6 A220 220 0 1 0 495 283'));
+  ctx.fillStyle = '#17414F'; ctx.fillRect(258, 248, 267, 57);
+  ctx.save(); ctx.beginPath(); ctx.arc(275, 283, 168, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#4C8B63'; ctx.fill(new Path2D('M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z'));
+  ctx.fillStyle = '#7FB08F'; ctx.fill(new Path2D('M218 442 L285 362 L348 438 L348 520 L218 520Z')); ctx.restore();
+  ctx.fillStyle = '#C4A35A'; ctx.beginPath(); ctx.arc(191, 183, 33, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#4C8B63'; ctx.fill(new Path2D('M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z'));
+  ctx.fillStyle = '#C4A35A'; ctx.fillRect(258, 212, 165, 6);
+  ctx.fillStyle = '#17414F'; [295, 390].forEach(function(cx){ ctx.beginPath(); ctx.arc(cx, 232, 17, 0, Math.PI * 2); ctx.fill(); });
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#17414F'; ctx.textBaseline = 'alphabetic';
+  ctx.font = 'bold ' + Math.round(74 * s) + 'px Georgia, serif'; ctx.fillText('Gabriel', x0 + L + 18 * s, y0 + L * .58);
+  ctx.font = 'bold ' + Math.round(26 * s) + 'px Verdana, sans-serif';
+  var t = 'MOTORHOMES', xx = x0 + L + 20 * s; for (var i = 0; i < t.length; i++) { ctx.fillText(t[i], xx, y0 + L * .86); xx += ctx.measureText(t[i]).width + 8 * s; }
+  ctx.restore();
+}
+function prepararFoto(file){
+  return new Promise(function(ok, falha){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var max = 1600, w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, max / Math.max(w, h));
+      var cv = document.createElement('canvas'); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      var ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0, cv.width, cv.height); marcaDagua(ctx, cv.width, cv.height);
+      URL.revokeObjectURL(url); ok(cv.toDataURL('image/jpeg', .85));
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); falha(new Error('Não consegui abrir ' + file.name)); };
+    img.src = url;
+  });
+}
+
+// Modal do motorhome
+var CAMPOS_V = [['Modelo','text'],['Categoria','sel:' + CATS.join('|')],['Situação','sel:Disponível|Reservado|Vendido'],['Publicar no site','sel:SIM|NÃO'],
+  ['Preço','number'],['Destaque','sel:NÃO|SIM'],['Ano','number'],['Km','number'],['Lugares para dormir','number'],['Comprimento (m)','text'],
+  ['Combustível','sel:Diesel|Gasolina|Flex'],['Câmbio','sel:Manual|Automático'],['Origem','sel:Próprio|Consignado'],['Vídeo YouTube','url'],['Descrição','area']];
+function campo(nome, tipo, valor, id){
+  var v = valor == null ? '' : valor, cl = tipo === 'area' ? ' class="todo"' : '';
+  var h = '<div' + cl + '><label for="' + id + '">' + esc(nome) + '</label>';
+  if (tipo.indexOf('sel:') === 0) h += '<select id="' + id + '">' + tipo.slice(4).split('|').map(function(o){ return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+  else if (tipo === 'area') h += comVoz('<textarea id="' + id + '">' + esc(v) + '</textarea>', id);
+  else h += '<input id="' + id + '" type="' + tipo + '" value="' + esc(v) + '"' + (tipo === 'url' ? ' placeholder="Cole o link do vídeo no YouTube"' : '') + '>';
+  return h + '</div>';
+}
+function abrirVeic(id){
+  var v = id ? Object.assign({}, achaVeic(id)) : {'Situação':'Disponível','Publicar no site':'SIM','Destaque':'NÃO','Origem':'Próprio','Categoria':CATS[0]};
+  var lista = fotos(v);
+  var f = $('#fVeic');
+  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.3rem">' + (id ? esc(v['Modelo']) : 'Cadastrar motorhome') + '</h2><button class="btn cont peq" type="button" id="xVeic">Fechar ✕</button></div><div class="mb">' +
+    CAMPOS_V.map(function(c, i){ return campo(c[0], c[1], v[c[0]], 'cv' + i); }).join('') +
+    '<div class="todo"><span class="rot">Fotos <span style="font-weight:400">(a primeira é a capa · a marca d\'água é colocada automaticamente)</span></span><div class="fotos" id="vFotos"></div><div class="prog" id="vProg"></div></div>' +
+    '</div><div class="mf">' + (id ? '<a class="btn cont" target="_blank" rel="noopener" href="' + esc(linkMh(v)) + '" style="margin-right:auto">Ver no site</a>' : '') + '<button type="button" class="btn cont" id="cancVeic">Cancelar</button><button type="button" class="btn pri" id="salvarVeic">Salvar</button></div>';
+  function desenharFotos(){
+    $('#vFotos').innerHTML = lista.map(function(fid, k){
+      return '<div class="f' + (k === 0 ? ' capa' : '') + '" style="background-image:url(\'' + esc(fotoUrl(fid, 400)) + '\')">' + (k === 0 ? '<span class="selo">Capa</span>' : '') +
+        '<div class="bt"><button type="button" data-mv="' + k + '" data-d="-1" title="Mover para a esquerda">◀</button><button type="button" data-rm="' + k + '" title="Remover">✕</button><button type="button" data-mv="' + k + '" data-d="1" title="Mover para a direita">▶</button></div></div>';
+    }).join('') + '<label class="add-foto">＋ Adicionar fotos<input type="file" accept="image/*" multiple id="vArq"></label>';
+    $('#vArq').onchange = function(){ enviarFotos([].slice.call(this.files)); this.value = ''; };
+  }
+  function coletar(){ var d = {}; if (v['ID']) d['ID'] = v['ID']; CAMPOS_V.forEach(function(c, i){ d[c[0]] = $('#cv' + i).value; }); d['Fotos'] = lista.join(','); return d; }
+  function garantirId(){
+    if (v['ID']) return Promise.resolve(v['ID']);
+    if (!$('#cv0').value.trim()) return Promise.reject(new Error('Escreva o modelo antes de adicionar fotos.'));
+    return api('POST', {acao:'salvarVeiculo', veiculo:coletar()}).then(function(r){ v['ID'] = r.id; return r.id; });
+  }
+  function enviarFotos(arqs){
+    if (!arqs.length) return;
+    var bt = $('#salvarVeic'); bt.disabled = true;
+    garantirId().then(function(vid){
+      var k = 0;
+      function prox(){
+        if (k >= arqs.length) { $('#vProg').textContent = '✓ ' + arqs.length + ' foto(s) enviada(s). Clique em Salvar.'; bt.disabled = false; return; }
+        $('#vProg').textContent = 'Enviando foto ' + (k + 1) + ' de ' + arqs.length + '…';
+        prepararFoto(arqs[k]).then(function(b64){ return api('POST', {acao:'uploadFoto', veiculo:vid, nome:(v['Modelo'] || 'foto') + ' ' + (lista.length + 1), base64:b64}); })
+          .then(function(r){ lista.push(r.fileId); desenharFotos(); k++; prox(); })
+          .catch(function(err){ $('#vProg').textContent = 'Erro: ' + err.message; bt.disabled = false; });
+      }
+      prox();
+    }).catch(function(err){ alert(err.message); bt.disabled = false; });
+  }
+  f.onclick = function(e){
+    var m = e.target.closest('[data-mv]'); if (m){ var i = +m.dataset.mv, j = i + (+m.dataset.d); if (j >= 0 && j < lista.length){ var t = lista[i]; lista[i] = lista[j]; lista[j] = t; desenharFotos(); } return; }
+    var r = e.target.closest('[data-rm]'); if (r){ if (confirm('Remover esta foto do anúncio?')) { lista.splice(+r.dataset.rm, 1); desenharFotos(); } }
+  };
+  desenharFotos();
+  $('#xVeic').onclick = $('#cancVeic').onclick = function(){ $('#dVeic').close(); if (v['ID'] && !id) carregar(); };
+  $('#salvarVeic').onclick = function(){
+    var d = coletar(); if (!d['Modelo']) return alert('Informe o modelo.');
+    var bt = this; bt.disabled = true; bt.textContent = 'Salvando…';
+    api('POST', {acao:'salvarVeiculo', veiculo:d}).then(function(r){
+      $('#dVeic').close(); return carregar().then(function(){
+        var nv = achaVeic(r.id), n = nv ? compativeis(nv).length : 0;
+        toast('Motorhome salvo' + (n ? ' · ' + n + ' cliente(s) com interesse' : ''));
+        if (!id && n) abrirInteressados(r.id);
+      });
+    }).catch(function(err){ alert('Não foi possível salvar: ' + err.message); bt.disabled = false; bt.textContent = 'Salvar'; });
+  };
+  if (!$('#dVeic').open) $('#dVeic').showModal();
+}
+$('#novoVeic').onclick = function(){ abrirVeic(null); };
 })();
 </script>
 </body>
