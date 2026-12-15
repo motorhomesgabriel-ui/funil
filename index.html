@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Funil de vendas · Gabriel Motorhomes</title>
+<title>CRM · Gabriel Motorhomes</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 565' role='img' aria-label='Gabriel Motorhomes'%3E%3Cdefs%3E%3CclipPath id='gmc'%3E%3Ccircle cx='275' cy='283' r='168'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M443.5 141.6 A220 220 0 1 0 495 283' fill='none' stroke='%2317414F' stroke-width='56'/%3E%3Crect x='258' y='248' width='267' height='57' fill='%2317414F'/%3E%3Cg clip-path='url(%23gmc)'%3E%3Cpath d='M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z' fill='%234C8B63'/%3E%3Cpath d='M218 442 L285 362 L348 438 L348 520 L218 520Z' fill='%237FB08F'/%3E%3C/g%3E%3Ccircle cx='191' cy='183' r='33' fill='%23C4A35A'/%3E%3Cpath d='M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z' fill='%234C8B63'/%3E%3Crect x='258' y='212' width='165' height='6' fill='%23C4A35A'/%3E%3Crect x='276' y='172' width='28' height='23' rx='3' fill='%23F3F1EA'/%3E%3Crect x='313' y='172' width='28' height='23' rx='3' fill='%23F3F1EA'/%3E%3Crect x='350' y='172' width='18' height='38' rx='3' fill='%23F3F1EA'/%3E%3Cpath d='M380 167 H393 L405 192 H380Z' fill='%23F3F1EA'/%3E%3Ccircle cx='295' cy='232' r='17' fill='%2317414F' stroke='%23F3F1EA' stroke-width='4'/%3E%3Ccircle cx='295' cy='232' r='5' fill='%234C8B63'/%3E%3Ccircle cx='390' cy='232' r='17' fill='%2317414F' stroke='%23F3F1EA' stroke-width='4'/%3E%3Ccircle cx='390' cy='232' r='5' fill='%234C8B63'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
 <script src="https://www.gabrielmotorhomes.com.br/config.js"></script>
@@ -135,6 +135,83 @@ dialog::backdrop{background:rgba(21,24,27,.55)}
 .marca .nm{display:flex;flex-direction:column;font-size:calc(var(--marca,72px)*.5)}
 .marca .nm b{font-family:'Source Serif 4',Georgia,serif;font-weight:700;letter-spacing:-.01em}
 .marca .nm small{font-family:'Atkinson Hyperlegible',Verdana,sans-serif;font-weight:700;font-size:.3em;letter-spacing:.38em;margin-top:.28em}
+.kpis{grid-template-columns:repeat(5,1fr)}
+.kanban{grid-template-columns:repeat(5,minmax(230px,1fr))}
+.logo-link{text-decoration:none;border-radius:10px;padding:2px 6px}
+.logo-link:hover{background:var(--off)}
+.t-quente{background:#FBE1D2;color:#9A3B12}
+.t-onde{background:#EEE9F7;color:#4B3C74}
+.t-marca{background:var(--petroleo);color:#fff}
+/* Hoje */
+.hoje-topo{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:18px 0 14px}
+.hoje-topo h1{font-size:1.7rem}
+.progresso{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px 18px;min-width:280px;flex:1;max-width:460px}
+.barra-p{height:16px;background:#E8E5DA;border-radius:999px;overflow:hidden;margin-top:8px}
+.barra-p i{display:block;height:100%;background:var(--serra);border-radius:999px;transition:width .4s}
+.hoje-grade{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+.bloco-t{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.bloco-t h2{font-size:1.2rem;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bloco-t h2 small{font-family:'Atkinson Hyperlegible',sans-serif;background:var(--off);border-radius:999px;padding:0 10px;font-size:.9rem;color:var(--carvao)}
+.tarefa{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linha);flex-wrap:wrap}
+.tarefa:first-of-type{border-top:0}
+.tarefa .q{flex:1;min-width:200px}
+.tarefa .q b{color:var(--petroleo)}
+.tarefa .q small{display:block;color:#555}
+.tarefa .bts{display:flex;gap:6px;flex-wrap:wrap}
+.tarefa input[type=number]{width:120px;min-height:40px;border:2px solid #C9C4B5;border-radius:10px;padding:4px 10px}
+.check{width:30px;height:30px;border-radius:8px;border:2px solid var(--serra);background:#fff;cursor:pointer;font-weight:700;color:#fff;flex:none}
+.check.ok{background:var(--serra)}
+.feito .q{opacity:.55;text-decoration:line-through}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.numeros div{background:var(--off);border-radius:12px;padding:10px 12px}
+.numeros b{display:block;font-size:1.5rem;color:var(--petroleo);line-height:1.1}
+.numeros span{font-size:.88rem;color:#555}
+.prox-lista div{padding:8px 0;border-top:1px solid var(--linha);font-size:.95rem}
+.prox-lista div:first-child{border-top:0}
+.tudo-ok{font-size:1.05rem;color:#2F6B47;font-weight:700;padding:8px 0}
+/* Agenda */
+.ag-grade{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+.cal{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px}
+.cal-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cal-topo h2{font-size:1.3rem}
+.cal-sem,.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-sem div{text-align:center;font-weight:700;font-size:.85rem;color:#555;padding:4px 0}
+.dia{min-height:84px;border:1px solid var(--linha);border-radius:10px;padding:4px 6px;cursor:pointer;background:#fff;text-align:left;font:inherit;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.dia:hover{border-color:var(--petroleo)}
+.dia.fora{background:#F7F5EF;color:#999}
+.dia.hoje-d{border:2px solid var(--dourado)}
+.dia.sel{outline:3px solid var(--petroleo)}
+.dia .n{font-weight:700;font-size:.9rem}
+.dia .ev{font-size:.72rem;border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.dia .mais{font-size:.72rem;color:#555}
+.cor-Retorno{background:#C4A35A}.cor-Visita{background:#4C8B63}.cor-Reunião{background:#17414F}.cor-Atualizar{background:#7A5CA8}.cor-Compromisso{background:#8A8F93}.cor-cli{background:#C4A35A}.cor-km{background:#7A5CA8}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;margin-top:10px}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.dia-lista .item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--linha);cursor:pointer}
+.dia-lista .item:first-child{border-top:0}
+.dia-lista .item .hora{font-weight:700;min-width:48px;color:var(--petroleo)}
+.tipos-ev{display:flex;gap:6px;flex-wrap:wrap}
+.tipos-ev button{border:2px solid var(--c);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:44px}
+.tipos-ev button[aria-pressed=true]{background:var(--c);color:#fff}
+/* Retorno rápido */
+.retorno-box{background:#FFF7E3;border:2px solid var(--dourado);border-radius:14px;padding:14px}
+.retorno-box h3{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.05rem;margin-bottom:8px}
+.retorno-box .linha{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.retorno-box .linha input[type=date]{min-height:46px;border:2px solid #C9C4B5;border-radius:10px;padding:6px 10px;width:auto}
+.dono{background:var(--off);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* Opcionais */
+.opcs{display:flex;gap:8px;flex-wrap:wrap}
+.opcs button{border:2px solid #C9C4B5;background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;min-height:44px;font-weight:700;color:#444}
+.opcs button[aria-pressed=true]{border-color:var(--serra);background:#E6F2EA;color:#2F6B47}
+.mais-item{border-style:dashed!important;color:var(--petroleo)!important}
+.lin-sel{display:flex;gap:8px}
+.lin-sel select{flex:1}
+.divulgar-txt{min-height:240px!important;font-size:.95rem}
+.fotos-d{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.fotos-d a{display:block;aspect-ratio:1;border-radius:10px;background:#ddd center/cover no-repeat;position:relative}
+.fotos-d a span{position:absolute;bottom:4px;left:4px;right:4px;background:rgba(255,255,255,.92);border-radius:6px;font-size:.75rem;font-weight:700;text-align:center;color:var(--petroleo)}
+@media (max-width:1000px){.hoje-grade,.ag-grade{grid-template-columns:1fr}.dia{min-height:58px}.dia .ev{display:none}.dia .mais{display:block}}
 </style>
 </head>
 <body>
@@ -142,8 +219,8 @@ dialog::backdrop{background:rgba(21,24,27,.55)}
 <div id="login">
   <form id="fLogin">
     <div style="text-align:center;margin-bottom:12px"><svg class="sb" style="height:90px;width:auto" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc3"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc3)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg></div>
-    <h1 style="font-size:1.5rem">Funil de vendas</h1>
-    <p>Gabriel Motorhomes</p>
+    <h1 style="font-size:1.5rem">CRM Gabriel Motorhomes</h1>
+    <p>Clientes, estoque e agenda</p>
     <label for="usuario">Usuário</label>
     <input id="usuario" autocomplete="username" autocapitalize="none" required>
     <label for="senha">Senha</label>
@@ -156,45 +233,58 @@ dialog::backdrop{background:rgba(21,24,27,.55)}
 <div id="app">
   <header>
     <div class="barra">
-      <span style="--marca:46px"><span class="marca"><svg class="sb" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc4"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc4)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg><span class="nm"><b>Gabriel</b><small>MOTORHOMES</small></span></span></span>
+      <a class="logo-link" id="logoSite" href="https://www.gabrielmotorhomes.com.br/" target="_blank" rel="noopener" title="Abrir o site" style="--marca:46px"><span class="marca"><svg class="sb" viewBox="0 0 560 565" aria-hidden="true"><defs><clipPath id="gmc4"><circle cx="275" cy="283" r="168"/></clipPath></defs><path d="M443.5 141.6 A220 220 0 1 0 495 283" fill="none" stroke="#17414F" stroke-width="56"/><rect x="258" y="248" width="267" height="57" fill="#17414F"/><g clip-path="url(#gmc4)"><path d="M128 375 L182 305 L238 372 L300 296 L400 400 L400 520 L100 520Z" fill="#4C8B63"/><path d="M218 442 L285 362 L348 438 L348 520 L218 520Z" fill="#7FB08F"/></g><circle cx="191" cy="183" r="33" fill="#C4A35A"/><path d="M258 172 Q258 156 274 156 H384 Q398 156 406 170 L423 205 V232 H258Z" fill="#4C8B63"/><rect x="258" y="212" width="165" height="6" fill="#C4A35A"/><rect x="276" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="313" y="172" width="28" height="23" rx="3" fill="#F3F1EA"/><rect x="350" y="172" width="18" height="38" rx="3" fill="#F3F1EA"/><path d="M380 167 H393 L405 192 H380Z" fill="#F3F1EA"/><circle cx="295" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="295" cy="232" r="5" fill="#4C8B63"/><circle cx="390" cy="232" r="17" fill="#17414F" stroke="#F3F1EA" stroke-width="4"/><circle cx="390" cy="232" r="5" fill="#4C8B63"/></svg><span class="nm"><b>Gabriel</b><small>MOTORHOMES</small></span></span></a>
       <div class="abas" role="tablist">
-        <button class="aba" role="tab" aria-selected="true" data-aba="funil">Funil</button>
+        <button class="aba" role="tab" aria-selected="true" data-aba="hoje">Hoje</button>
+        <button class="aba" role="tab" aria-selected="false" data-aba="funil">Funil</button>
         <button class="aba" role="tab" aria-selected="false" data-aba="clientes">Clientes</button>
         <button class="aba" role="tab" aria-selected="false" data-aba="estoque">Estoque</button>
-        <button class="aba" role="tab" aria-selected="false" data-aba="agenda">Retornos</button>
+        <button class="aba" role="tab" aria-selected="false" data-aba="agenda">Agenda</button>
       </div>
       <div class="dir">
         <button class="btn cont" id="cadVoz" title="Fale nome, telefone e cidade">🎤 Cadastrar por voz</button>
         <button class="btn verde" id="novoCli">+ Novo cliente</button>
+        <button class="btn cont" id="btBackup" title="Backup">💾</button>
         <button class="btn cont" id="recarregar" title="Atualizar">↻</button>
         <button class="btn cont" id="sair">Sair</button>
       </div>
     </div>
   </header>
 
-  <div class="kpis" id="kpis"></div>
+  <section id="v-hoje" class="secao">
+    <div class="hoje-topo">
+      <div><h1 id="saudacao"></h1><p id="dataHoje" style="margin:4px 0 0;font-size:1.05rem"></p></div>
+      <div class="progresso"><b id="progTxt"></b><div class="barra-p"><i id="progBarra" style="width:0"></i></div></div>
+    </div>
+    <div class="hoje-grade">
+      <div id="tarefas"></div>
+      <div>
+        <div class="bloco-t"><h2>Números do mês</h2><div class="numeros" id="numeros"></div></div>
+        <div class="bloco-t"><h2>Próximos 7 dias</h2><div class="prox-lista" id="proximos"></div></div>
+      </div>
+    </div>
+  </section>
 
-  <section id="v-funil">
+  <section id="v-funil" hidden>
+    <div class="kpis" id="kpis"></div>
     <div class="filtros">
-      <button class="chip" aria-pressed="true" data-tipo="">Todos</button>
-      <button class="chip" aria-pressed="false" data-tipo="Quer comprar">Compradores</button>
-      <button class="chip" aria-pressed="false" data-tipo="Quer vender">Vendedores</button>
       <input id="busca" type="search" placeholder="Buscar nome, telefone, cidade, modelo…">
     </div>
     <div class="kanban" id="kanban"></div>
   </section>
 
   <section id="v-clientes" class="secao" hidden>
-    <div class="filtros" style="padding:0 0 12px">
+    <div class="filtros" style="padding:14px 0 12px">
       <input id="buscaCli" type="search" placeholder="Buscar nome, telefone, cidade, história…">
-      <select id="fCat"><option value="">Procura qualquer tipo</option></select>
+      <select id="fTipo"><option value="">Compradores e vendedores</option><option value="Quer comprar">Só compradores</option><option value="Quer vender">Só quem quer vender</option></select>
+      <select id="fCat"><option value="">Procura qualquer tamanho</option></select>
       <select id="fValor"><option value="">Qualquer valor</option><option value="200000">Investe até R$ 200 mil ou mais</option><option value="350000">Investe R$ 350 mil ou mais</option><option value="500000">Investe R$ 500 mil ou mais</option><option value="800000">Investe R$ 800 mil ou mais</option></select>
     </div>
     <div id="tabClientes"></div>
   </section>
 
   <section id="v-estoque" class="secao" hidden>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px;flex-wrap:wrap;gap:10px">
       <h2>Estoque de motorhomes</h2>
       <button class="btn verde" id="novoVeic">+ Cadastrar motorhome</button>
     </div>
@@ -202,45 +292,73 @@ dialog::backdrop{background:rgba(21,24,27,.55)}
   </section>
 
   <section id="v-agenda" class="secao" hidden>
-    <h2>Quem precisa de retorno</h2>
-    <p>Retornos marcados para hoje ou atrasados, e interessados que ainda não receberam resposta.</p>
-    <div id="agenda"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px;flex-wrap:wrap;gap:10px">
+      <h2>Agenda</h2>
+      <button class="btn verde" id="novoEv">+ Novo compromisso</button>
+    </div>
+    <div class="ag-grade">
+      <div class="cal">
+        <div class="cal-topo"><button class="btn cont peq" id="mesAnt" aria-label="Mês anterior">◀</button><h2 id="mesTit"></h2><button class="btn cont peq" id="mesProx" aria-label="Próximo mês">▶</button></div>
+        <div class="cal-sem"><div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div></div>
+        <div class="cal-dias" id="calDias"></div>
+        <div class="leg"><span><i class="cor-Retorno"></i>Retorno</span><span><i class="cor-Visita"></i>Visita</span><span><i class="cor-Reunião"></i>Reunião</span><span><i class="cor-Atualizar"></i>Atualizar km</span><span><i class="cor-Compromisso"></i>Pessoal</span></div>
+      </div>
+      <div class="bloco-t" style="margin:0"><h2 id="diaTit"></h2><div class="dia-lista" id="diaLista"></div><button class="btn cont" id="novoEvDia" style="margin-top:10px;width:100%">+ Marcar neste dia</button></div>
+    </div>
   </section>
 </div>
 
 <dialog id="dCli"><form method="dialog" id="fCli"></form></dialog>
 <dialog id="dVeic"><form method="dialog" id="fVeic"></form></dialog>
 <dialog id="dInt"><form method="dialog" id="fInt"></form></dialog>
-<div id="voz"><div class="caixa"><h2>Fale o cadastro</h2><p>Ex.: “Paulo da Silva, telefone 54 99999 1234, mora em Gramado, quer uma van até 300 mil”</p><div class="grande">🎤</div><div id="vozTxt"></div><button class="btn cont" id="vozParar" type="button">Concluir</button></div></div>
+<dialog id="dEv"><form method="dialog" id="fEv"></form></dialog>
+<dialog id="dDiv"><form method="dialog" id="fDiv"></form></dialog>
+<dialog id="dBk"><form method="dialog" id="fBk"></form></dialog>
+<div id="voz"><div class="caixa"><h2>Fale o cadastro</h2><p>Ex.: “Paulo da Silva, telefone 54 99999 1234, mora em Gramado, quer um motorhome médio até 500 mil”</p><div class="grande">🎤</div><div id="vozTxt"></div><button class="btn cont" id="vozParar" type="button">Concluir</button></div></div>
 <div id="toast" role="status"></div>
 
 <script>
 (function(){
-var C = window.GM_CONFIG, $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var ETAPAS = ['Interessado','Follow-up','Fechamento','Perdido'];
-var COR = {'Interessado':'#5B8FA3','Follow-up':'#C4A35A','Fechamento':'#2E7D4F','Perdido':'#9A9A9A'};
-var CATS = ['Integral grande','Integral compacto','Capuchino','Van / Camper','4x4 / Off-road','Trailer'];
+var C = window.GM_CONFIG || {}, $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var ETAPAS = ['Interessado','Follow-up','Quente','Fechamento','Perdido'];
+var COR = {'Interessado':'#5B8FA3','Follow-up':'#C4A35A','Quente':'#D9692E','Fechamento':'#2E7D4F','Perdido':'#9A9A9A'};
+var CATS = ['Grande','Médio','Compacto'];
+var CAT_DICA = {'Grande':'integrais grandes, 4x4','Médio':'uns 7 a 7,5 m','Compacto':'vans'};
+var ONDE = ['Pátio da loja','Com o proprietário'];
+var TIPOS_EV = ['Retorno','Visita','Reunião','Atualizar km','Compromisso pessoal'];
+var COR_EV = {'Retorno':'#C4A35A','Visita':'#4C8B63','Reunião':'#17414F','Atualizar km':'#7A5CA8','Compromisso pessoal':'#8A8F93'};
 var FAIXAS = [['','Não informado'],['200000','Até R$ 200 mil'],['350000','Até R$ 350 mil'],['500000','Até R$ 500 mil'],['800000','Até R$ 800 mil'],['2000000','Acima de R$ 800 mil']];
+var ICONES = [[/ar.?condicionado|climatiz/i,'❄️'],[/aquecedor|calefa/i,'🔥'],[/solar/i,'☀️'],[/inversor|bateria/i,'🔋'],[/gerador/i,'⚡'],[/sapata|nivelad/i,'🛠️'],[/toldo/i,'⛱️'],[/cozinha|fog[aã]o|cooktop/i,'🍳'],[/tv|televis/i,'📺'],[/banheiro|chuveiro|wc/i,'🚿'],[/[aá]gua quente|boiler/i,'♨️'],[/geladeira|refrigerador|freezer/i,'🧊'],[/micro.?ondas|forno/i,'🍲'],[/cama/i,'🛏️'],[/c[aâ]mera|r[eé]/i,'📷'],[/bagageiro|ba[uú]/i,'🧳'],[/bicicleta|bike/i,'🚲'],[/wi.?fi|internet|starlink/i,'📶'],[/cervej|chopeira/i,'🍺'],[/som|r[aá]dio|multim/i,'🎵'],[/engate|reboque/i,'🔗'],[/tanque|caixa d/i,'💧'],[/moto/i,'🏍️'],[/churrasq/i,'🍖']];
+function icone(o){ for (var i = 0; i < ICONES.length; i++) if (ICONES[i][0].test(o)) return ICONES[i][1]; return '✔️'; }
 var SITE = C.SITE_URL || 'https://www.gabrielmotorhomes.com.br/';
-var S = { chave:'', cli:[], est:[], hist:[], tipo:'', busca:'' };
+var S = { chave:'', cli:[], est:[], hist:[], ag:[], listas:{marcas:[],opcionais:[]}, busca:'', mes:null, diaSel:null, ultimoBackup:'' };
 try { S.chave = sessionStorage.getItem('gm_chave') || ''; } catch(e){}
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
 function toast(t){ var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function(){ e.style.display = 'none'; }, 3000); }
-function hojeISO(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function iso(d){ d = new Date(d.getTime()); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function hojeISO(){ return iso(new Date()); }
+function maisDias(n, base){ var d = base ? new Date(base + 'T12:00') : new Date(); d.setDate(d.getDate() + n); return iso(d); }
 function dataBR(s){ if (!s) return ''; var p = String(s).slice(0,10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : s; }
 function dataHoraBR(s){ if (!s) return ''; return dataBR(s) + (String(s).length > 10 ? ' ' + String(s).slice(11,16) : ''); }
+function diasAtras(s){ var a = new Date(String(s).slice(0,10) + 'T12:00'), b = new Date(hojeISO() + 'T12:00'); return Math.round((b - a) / 864e5); }
 function fone(t){ var n = String(t || '').replace(/\D/g,''); if (n.length <= 11) n = '55' + n; return n; }
-function wa(c, msg){ return 'https://wa.me/' + fone(c['Telefone']) + '?text=' + encodeURIComponent(msg || ('Olá, ' + primeiro(c) + '! Aqui é da Gabriel Motorhomes.')); }
+function waNum(tel, msg){ return 'https://wa.me/' + fone(tel) + '?text=' + encodeURIComponent(msg); }
+function wa(c, msg){ return waNum(c['Telefone'], msg || ('Olá, ' + primeiro(c) + '! Aqui é o Gabriel, da Gabriel Motorhomes.')); }
 function primeiro(c){ return String(c['Nome'] || '').split(' ')[0]; }
 function brl(n){ n = Number(n); return n > 0 ? n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}) : '—'; }
 function faixaTxt(v){ v = String(v || ''); var f = FAIXAS.filter(function(x){ return x[0] === v; })[0]; return f ? f[1] : (Number(v) > 0 ? 'Até ' + brl(v) : ''); }
 function cats(c){ return String(c['Interesses'] || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean); }
+function opcs(v){ return String(v['Opcionais'] || '').split('|').map(function(s){ return s.trim(); }).filter(Boolean); }
 function fotos(v){ return String(v['Fotos'] || '').split(/[\s,;]+/).filter(Boolean); }
 function fotoUrl(u, w){ u = String(u || ''); var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/); if (m) u = m[1]; if (/^[\w-]{20,}$/.test(u)) return 'https://lh3.googleusercontent.com/d/' + u + '=w' + (w || 600); return /^https?:\/\//.test(u) ? u : ''; }
 function linkMh(v){ return SITE + '#mh-' + encodeURIComponent(v['ID']); }
+function nomeMh(v){ return [v['Marca'], v['Modelo']].filter(Boolean).join(' '); }
 function achaCli(id){ return S.cli.filter(function(c){ return String(c['ID']) === String(id); })[0]; }
 function achaVeic(id){ return S.est.filter(function(v){ return String(v['ID']) === String(id); })[0]; }
+function mhDoCli(c){ var m = String(c['Motorhome de interesse'] || '').match(/MH-[\w-]+/); return m ? achaVeic(m[0]) : null; }
+function ehVendedor(c){ return c['Tipo'] === 'Quer vender'; }
+function ativo(c){ return c['Etapa'] !== 'Fechamento' && c['Etapa'] !== 'Perdido'; }
 
 function api(metodo, dados){
   if (metodo === 'GET') return fetch(C.API + '?' + new URLSearchParams(dados)).then(function(r){return r.json()});
@@ -252,7 +370,8 @@ function api(metodo, dados){
 function carregar(){
   return api('GET', {acao:'painel', chave:S.chave}).then(function(d){
     if (!d.ok) throw new Error(d.erro);
-    S.cli = d.clientes || []; S.est = d.estoque || []; S.hist = d.historico || [];
+    S.cli = d.clientes || []; S.est = d.estoque || []; S.hist = d.historico || []; S.ag = d.agenda || [];
+    S.listas = d.listas || {marcas:[],opcionais:[]}; S.ultimoBackup = d.ultimoBackup || '';
     $('#login').style.display = 'none'; $('#app').style.display = 'block';
     desenhar();
   });
@@ -265,118 +384,268 @@ $('#fLogin').onsubmit = function(e){
 };
 $('#sair').onclick = function(){ try{ sessionStorage.removeItem('gm_chave'); }catch(x){} location.reload(); };
 $('#recarregar').onclick = function(){ carregar().then(function(){ toast('Atualizado'); }); };
+$('#logoSite').href = SITE;
 if (S.chave) carregar().catch(function(){ $('#login').style.display = 'grid'; });
 
 // Abas e filtros
-$$('.aba').forEach(function(b){ b.onclick = function(){
-  $$('.aba').forEach(function(x){ x.setAttribute('aria-selected', x === b); });
-  ['funil','clientes','estoque','agenda'].forEach(function(v){ $('#v-' + v).hidden = v !== b.dataset.aba; });
-}; });
-$$('.chip').forEach(function(b){ b.onclick = function(){ $$('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); S.tipo = b.dataset.tipo; desenharKanban(); }; });
+function irPara(aba){
+  $$('.aba').forEach(function(x){ x.setAttribute('aria-selected', x.dataset.aba === aba); });
+  ['hoje','funil','clientes','estoque','agenda'].forEach(function(v){ $('#v-' + v).hidden = v !== aba; });
+  window.scrollTo(0, 0);
+}
+$$('.aba').forEach(function(b){ b.onclick = function(){ irPara(b.dataset.aba); }; });
 $('#busca').oninput = function(){ S.busca = this.value.toLowerCase(); desenharKanban(); };
 $('#fCat').innerHTML += CATS.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
-['buscaCli','fCat','fValor'].forEach(function(id){ $('#' + id).oninput = desenharClientes; });
+['buscaCli','fCat','fValor','fTipo'].forEach(function(id){ $('#' + id).oninput = desenharClientes; });
 
 function retorno(c){
-  var p = String(c['Próximo contato'] || '').slice(0,10); if (!p || c['Etapa'] === 'Fechamento' || c['Etapa'] === 'Perdido') return '';
+  var p = String(c['Próximo contato'] || '').slice(0,10); if (!p || !ativo(c)) return '';
   var h = hojeISO(); return p < h ? 'atras' : (p === h ? 'hoje' : '');
 }
 
-function desenhar(){ desenharKpis(); desenharKanban(); desenharClientes(); desenharEstoque(); desenharAgenda(); }
+function desenhar(){ desenharHoje(); desenharKpis(); desenharKanban(); desenharClientes(); desenharEstoque(); desenharAgenda(); }
 
-function desenharKpis(){
-  var n = function(et){ return S.cli.filter(function(c){ return c['Etapa'] === et; }).length; };
-  var ret = S.cli.filter(retorno).length;
+/* ---------- HOJE (painel do dia) ---------- */
+function tarefasPendentes(){
+  var h = hojeISO(), t = { retornos:[], novos:[], eventos:[], km:[], vender:[] };
+  S.cli.forEach(function(c){
+    if (ehVendedor(c)) {
+      var tel = String(c['Telefone']).replace(/\D/g,'').slice(-8);
+      var temMh = S.est.some(function(v){ return tel && String(v['Telefone do proprietário'] || '').replace(/\D/g,'').slice(-8) === tel; });
+      if (!temMh && ativo(c)) t.vender.push(c);
+      return;
+    }
+    if (!ativo(c)) return;
+    var p = String(c['Próximo contato'] || '').slice(0,10);
+    if (p && p <= h) t.retornos.push(c);
+    else if (!p && c['Etapa'] === 'Interessado') t.novos.push(c);
+  });
+  S.ag.forEach(function(e){ if (e['Feito'] !== 'SIM' && String(e['Data']).slice(0,10) <= h) t.eventos.push(e); });
+  S.est.forEach(function(v){ var p = String(v['Próxima atualização'] || '').slice(0,10); if (v['Situação'] !== 'Vendido' && p && p <= h) t.km.push(v); });
+  t.retornos.sort(function(a,b){ return String(a['Próximo contato']).localeCompare(String(b['Próximo contato'])); });
+  t.eventos.sort(function(a,b){ return (String(a['Data']).slice(0,10) + (a['Hora'] || '99')).localeCompare(String(b['Data']).slice(0,10) + (b['Hora'] || '99')); });
+  return t;
+}
+function feitasHoje(){
+  var h = hojeISO(), n = 0, vistos = {};
+  S.hist.forEach(function(x){ if (String(x['Data']).slice(0,10) === h && /Retorno|Etapa|WhatsApp|E-mail/.test(x['Tipo']) && x['Cliente ID'] && !vistos[x['Cliente ID']]) { vistos[x['Cliente ID']] = 1; n++; } });
+  S.ag.forEach(function(e){ if (e['Feito'] === 'SIM' && String(e['Feito em']).slice(0,10) === h) n++; });
+  S.est.forEach(function(v){ if (String(v['Km atualizada em']).slice(0,10) === h && String(v['Atualizado em']).slice(0,10) === h && v['Situação'] !== 'Vendido') n++; });
+  return n;
+}
+function atrasoTag(data){ var d = diasAtras(data); return d > 0 ? '<span class="tag atras">' + (d === 1 ? 'desde ontem' : 'há ' + d + ' dias') + '</span>' : '<span class="tag hoje">hoje</span>'; }
+function blocoT(titulo, itens){ return '<div class="bloco-t"><h2>' + titulo + ' <small>' + itens.length + '</small></h2>' + itens.join('') + '</div>'; }
+
+function desenharHoje(){
+  var agora = new Date(), hr = agora.getHours();
+  $('#saudacao').textContent = (hr < 12 ? 'Bom dia' : hr < 18 ? 'Boa tarde' : 'Boa noite') + ', Gabriel!';
+  $('#dataHoje').textContent = agora.toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'}).replace(/^./, function(x){ return x.toUpperCase(); });
+  var t = tarefasPendentes(), pend = t.retornos.length + t.novos.length + t.eventos.length + t.km.length + t.vender.length, feitas = feitasHoje();
+  var tot = pend + feitas, pct = tot ? Math.round(feitas * 100 / tot) : 100;
+  $('#progTxt').textContent = pend ? 'Tarefas de hoje: ' + feitas + ' de ' + tot + ' feitas (' + pct + '%)' : '✅ Tudo em dia! ' + (feitas ? feitas + ' tarefa(s) feita(s) hoje.' : '');
+  $('#progBarra').style.width = pct + '%';
+  var html = '';
+  if (t.eventos.length) html += blocoT('📅 Compromissos', t.eventos.map(function(e){
+    var c = e['Cliente ID'] ? achaCli(e['Cliente ID']) : null;
+    return '<div class="tarefa"><button type="button" class="check" data-feito="' + esc(e['ID']) + '" title="Marcar como feito"></button><div class="q"><b>' + esc(e['Hora'] ? e['Hora'] + ' · ' : '') + esc(e['Título'] || e['Tipo']) + '</b> ' + atrasoTag(e['Data']) +
+      '<small><span class="tag" style="background:' + COR_EV[e['Tipo']] + ';color:#fff">' + esc(e['Tipo']) + '</span>' + (c ? esc(c['Nome']) + ' · ' : '') + esc(e['Notas'] || '') + '</small></div>' +
+      '<div class="bts">' + (c ? '<a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a>' : '') + '<button type="button" class="btn cont peq" data-ev="' + esc(e['ID']) + '">Abrir</button></div></div>';
+  }));
+  if (t.retornos.length) html += blocoT('📞 Retornos de clientes', t.retornos.map(function(c){
+    var mh = mhDoCli(c);
+    return '<div class="tarefa"><div class="q"><b>' + esc(c['Nome']) + '</b> <span class="tag" style="background:' + COR[c['Etapa']] + ';color:#fff">' + esc(c['Etapa']) + '</span> ' + atrasoTag(c['Próximo contato']) +
+      '<small>' + (mh ? '🚐 ' + esc(nomeMh(mh)) + ' · ' : '') + esc(c['Cidade'] || '') + ' · ' + esc(c['Telefone']) + '</small></div>' +
+      '<div class="bts"><a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a><button type="button" class="btn pri peq" data-retorno="' + esc(c['ID']) + '">Registrar retorno</button></div></div>';
+  }));
+  if (t.novos.length) html += blocoT('🆕 Novos interessados para responder', t.novos.map(function(c){
+    return '<div class="tarefa"><div class="q"><b>' + esc(c['Nome']) + '</b> <span class="tag">' + esc(c['Origem'] || '') + '</span><small>Entrou em ' + dataBR(c['Data']) + ' · ' + esc(c['Cidade'] || '') + ' · ' + (cats(c).join(', ') || 'tamanho não informado') + '</small></div>' +
+      '<div class="bts"><a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a><button type="button" class="btn pri peq" data-retorno="' + esc(c['ID']) + '">Registrar contato</button></div></div>';
+  }));
+  if (t.km.length) html += blocoT('🧭 Atualizar quilometragem', t.km.map(function(v){
+    var dono = v['Proprietário'] ? String(v['Proprietário']).split(' ')[0] : '';
+    var msg = 'Olá' + (dono ? ', ' + dono : '') + '! Aqui é o Gabriel, da Gabriel Motorhomes. Tudo bem? Pode me passar a quilometragem atual do ' + nomeMh(v) + ' para eu atualizar o anúncio? Obrigado!';
+    return '<div class="tarefa"><div class="q"><b>' + esc(nomeMh(v)) + '</b> ' + atrasoTag(v['Próxima atualização']) + '<small>' + esc(v['Onde está'] || '') + (v['Proprietário'] ? ' · Dono: ' + esc(v['Proprietário']) : '') + ' · última: ' + (v['Km'] ? Number(v['Km']).toLocaleString('pt-BR') + ' km' : '—') + ' em ' + dataBR(v['Km atualizada em']) + '</small></div>' +
+      '<div class="bts">' + (v['Telefone do proprietário'] ? '<a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(waNum(v['Telefone do proprietário'], msg)) + '">Pedir ao dono</a>' : '') +
+      '<input type="number" inputmode="numeric" placeholder="Km atual" id="km-' + esc(v['ID']) + '" aria-label="Km atual"><button type="button" class="btn verde peq" data-km="' + esc(v['ID']) + '">Salvar km</button></div></div>';
+  }));
+  if (t.vender.length) html += blocoT('🔑 Querem vender (cadastrar o motorhome)', t.vender.map(function(c){
+    return '<div class="tarefa"><div class="q"><b>' + esc(c['Nome']) + '</b><small>' + esc(c['Veículo oferecido'] || 'Veículo não informado') + ' · ' + esc(c['Cidade'] || '') + '</small></div>' +
+      '<div class="bts"><a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(wa(c, 'Olá, ' + primeiro(c) + '! Aqui é o Gabriel, da Gabriel Motorhomes. Recebi seu contato sobre o seu motorhome. Pode me mandar fotos e a quilometragem?')) + '">Pedir fotos</a>' +
+      '<button type="button" class="btn pri peq" data-cadmh="' + esc(c['ID']) + '">Cadastrar motorhome</button><button type="button" class="btn cont peq" data-abrir="' + esc(c['ID']) + '">Abrir</button></div></div>';
+  }));
+  $('#tarefas').innerHTML = html || '<div class="bloco-t"><p class="tudo-ok">✅ Nenhuma tarefa pendente. Bom trabalho!</p><p>Os retornos, compromissos e atualizações de km aparecem aqui no dia certo. O que ficar para trás continua aqui no dia seguinte.</p></div>';
+
+  // números do mês
+  var mes = hojeISO().slice(0,7);
+  var noMes = function(s){ return String(s || '').slice(0,7) === mes; };
+  var fech = S.hist.filter(function(h){ return h['Tipo'] === 'Etapa' && h['Para'] === 'Fechamento' && noMes(h['Data']); }).length;
+  var perd = S.hist.filter(function(h){ return h['Tipo'] === 'Etapa' && h['Para'] === 'Perdido' && noMes(h['Data']); }).length;
+  var novos = S.cli.filter(function(c){ return noMes(c['Data']); }).length;
+  var vend = S.est.filter(function(v){ return v['Situação'] === 'Vendido' && noMes(v['Atualizado em']); });
+  var valor = vend.reduce(function(s, v){ return s + (Number(v['Preço']) || 0); }, 0);
   var disp = S.est.filter(function(v){ return v['Situação'] === 'Disponível'; }).length;
+  $('#numeros').innerHTML = '<div><b>' + novos + '</b><span>Novos clientes</span></div><div><b>' + fech + '</b><span>Fechamentos</span></div>' +
+    '<div><b>' + perd + '</b><span>Perdidos</span></div><div><b>' + vend.length + '</b><span>Motorhomes vendidos</span></div>' +
+    '<div style="grid-column:1/-1"><b>' + brl(valor) + '</b><span>Valor vendido no mês</span></div><div style="grid-column:1/-1"><b>' + disp + '</b><span>Motorhomes disponíveis</span></div>';
+
+  // próximos 7 dias
+  var fim = maisDias(7), h = hojeISO(), it = [];
+  S.ag.forEach(function(e){ var d = String(e['Data']).slice(0,10); if (e['Feito'] !== 'SIM' && d > h && d <= fim) it.push([d, e['Hora'] || '', (e['Título'] || e['Tipo']), COR_EV[e['Tipo']]]); });
+  S.cli.forEach(function(c){ var d = String(c['Próximo contato'] || '').slice(0,10); if (ativo(c) && !ehVendedor(c) && d > h && d <= fim) it.push([d, '', 'Retorno: ' + c['Nome'], COR_EV['Retorno']]); });
+  S.est.forEach(function(v){ var d = String(v['Próxima atualização'] || '').slice(0,10); if (v['Situação'] !== 'Vendido' && d > h && d <= fim) it.push([d, '', 'Km: ' + nomeMh(v), COR_EV['Atualizar km']]); });
+  it.sort(function(a,b){ return (a[0] + a[1]).localeCompare(b[0] + b[1]); });
+  $('#proximos').innerHTML = it.length ? it.map(function(x){ var d = new Date(x[0] + 'T12:00'); return '<div><b>' + d.toLocaleDateString('pt-BR',{weekday:'short', day:'2-digit', month:'2-digit'}) + (x[1] ? ' ' + esc(x[1]) : '') + '</b> <span class="tag" style="background:' + x[3] + ';color:#fff">&nbsp;</span>' + esc(x[2]) + '</div>'; }).join('') : '<p style="margin:0;color:#555">Nada marcado.</p>';
+}
+
+/* ---------- FUNIL ---------- */
+function desenharKpis(){
+  var n = function(et){ return S.cli.filter(function(c){ return !ehVendedor(c) && c['Etapa'] === et; }).length; };
+  var ret = S.cli.filter(function(c){ return !ehVendedor(c) && retorno(c); }).length;
   $('#kpis').innerHTML =
     '<div class="kpi"><b>' + n('Interessado') + '</b><span>Interessados</span></div>' +
     '<div class="kpi"><b>' + n('Follow-up') + '</b><span>Em follow-up</span></div>' +
-    '<div class="kpi' + (ret ? ' alerta' : '') + '"><b>' + ret + '</b><span>Retornos hoje/atrasados</span></div>' +
+    '<div class="kpi"><b>' + n('Quente') + '</b><span>Quentes</span></div>' +
     '<div class="kpi"><b>' + n('Fechamento') + '</b><span>Fechamentos</span></div>' +
-    '<div class="kpi"><b>' + disp + '</b><span>Motorhomes disponíveis</span></div>';
+    '<div class="kpi' + (ret ? ' alerta' : '') + '"><b>' + ret + '</b><span>Retornos hoje/atrasados</span></div>';
 }
-
 function tagsCli(c){
   return cats(c).map(function(x){ return '<span class="tag t-cat">' + esc(x) + '</span>'; }).join('') +
     (c['Valor até'] ? '<span class="tag">' + esc(faixaTxt(c['Valor até'])) + '</span>' : '');
 }
-
 function cardCli(c){
-  var r = retorno(c), mh = achaVeic(String(c['Motorhome de interesse']).match(/MH-[\w-]+/) ? String(c['Motorhome de interesse']).match(/MH-[\w-]+/)[0] : '');
+  var r = retorno(c), mh = mhDoCli(c);
   return '<div class="lead" draggable="true" data-id="' + esc(c['ID']) + '" style="--c:' + COR[c['Etapa']] + '">' +
-    '<div class="nome">' + esc(c['Nome']) + '</div>' +
-    (c['Tipo'] === 'Quer vender' ? '<span class="tag t-vender">Quer vender</span>' : '') + tagsCli(c) +
+    '<div class="nome">' + esc(c['Nome']) + '</div>' + tagsCli(c) +
     (r ? '<span class="tag ' + r + '">' + (r === 'atras' ? 'Retorno atrasado' : 'Retornar hoje') + '</span>' : '') +
-    ((mh || c['Motorhome de interesse']) ? '<div class="info">🚐 ' + esc(mh ? mh['Modelo'] : c['Motorhome de interesse']) + '</div>' : '') +
-    (c['Tipo'] === 'Quer vender' && c['Veículo oferecido'] ? '<div class="info">🔑 ' + esc(c['Veículo oferecido']) + '</div>' : '') +
+    ((mh || c['Motorhome de interesse']) ? '<div class="info">🚐 ' + esc(mh ? nomeMh(mh) : c['Motorhome de interesse']) + '</div>' : '') +
+    (mh && mh['Proprietário'] ? '<div class="info">🔑 Dono: ' + esc(mh['Proprietário']) + '</div>' : '') +
     (c['Cidade'] ? '<div class="info">📍 ' + esc(c['Cidade']) + '</div>' : '') +
-    (c['Próximo contato'] ? '<div class="info">📅 Retorno: ' + dataBR(c['Próximo contato']) + '</div>' : '') +
+    (c['Próximo contato'] && ativo(c) ? '<div class="info">📅 Retorno: ' + dataBR(c['Próximo contato']) + '</div>' : '') +
     '<div class="acoes"><a class="btn zap" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a>' +
     '<button type="button" class="btn cont" data-abrir="' + esc(c['ID']) + '">Abrir</button>' +
-    (ETAPAS.indexOf(c['Etapa']) < 2 ? '<button type="button" class="btn pri" data-avancar="' + esc(c['ID']) + '" title="Avançar etapa">▶</button>' : '') + '</div></div>';
+    (ETAPAS.indexOf(c['Etapa']) < 3 ? '<button type="button" class="btn pri" data-avancar="' + esc(c['ID']) + '" title="Avançar etapa">▶</button>' : '') + '</div></div>';
 }
-
 function textoBusca(c){ return [c['Nome'],c['Telefone'],c['Cidade'],c['E-mail'],c['Motorhome de interesse'],c['Interesses'],c['Descrição'],c['Veículo oferecido']].join(' ').toLowerCase(); }
-
 function desenharKanban(){
-  var ls = S.cli.filter(function(c){ return (!S.tipo || c['Tipo'] === S.tipo) && (!S.busca || textoBusca(c).indexOf(S.busca) >= 0); });
+  var ls = S.cli.filter(function(c){ return !ehVendedor(c) && (!S.busca || textoBusca(c).indexOf(S.busca) >= 0); });
   $('#kanban').innerHTML = ETAPAS.map(function(et){
     var d = ls.filter(function(c){ return (ETAPAS.indexOf(c['Etapa']) >= 0 ? c['Etapa'] : 'Interessado') === et; })
       .sort(function(a,b){ return String(b['Atualizado em']).localeCompare(String(a['Atualizado em'])); });
-    return '<div class="col" data-etapa="' + et + '" style="--c:' + COR[et] + '"><h3>' + et + ' <small>' + d.length + '</small></h3><div class="cards">' +
+    return '<div class="col" data-etapa="' + et + '" style="--c:' + COR[et] + '"><h3>' + (et === 'Quente' ? '🔥 ' : '') + et + ' <small>' + d.length + '</small></h3><div class="cards">' +
       (d.length ? d.map(cardCli).join('') : '<div class="vazio">Arraste um cliente para cá</div>') + '</div></div>';
   }).join('');
 }
 
+/* ---------- CLIENTES ---------- */
 function desenharClientes(){
-  var b = $('#buscaCli').value.toLowerCase(), cat = $('#fCat').value, val = Number($('#fValor').value || 0);
+  var b = $('#buscaCli').value.toLowerCase(), cat = $('#fCat').value, val = Number($('#fValor').value || 0), tp = $('#fTipo').value;
   var ls = S.cli.filter(function(c){
     if (b && textoBusca(c).indexOf(b) < 0) return false;
+    if (tp && c['Tipo'] !== tp) return false;
     if (cat && cats(c).indexOf(cat) < 0) return false;
     if (val && !(Number(c['Valor até']) >= val)) return false;
     return true;
   }).sort(function(a,b){ return String(a['Nome']).localeCompare(String(b['Nome'])); });
-  $('#tabClientes').innerHTML = ls.length ? '<table><thead><tr><th>Nome</th><th>Cidade</th><th>Procura</th><th>Etapa</th><th>Atualizado</th></tr></thead><tbody>' +
-    ls.map(function(c){ return '<tr data-abrir="' + esc(c['ID']) + '"><td><b>' + esc(c['Nome']) + '</b><br>' + esc(c['Telefone']) + '</td><td>' + esc(c['Cidade']) + '</td><td>' + (tagsCli(c) || '—') + '</td><td>' + esc(c['Etapa']) + '</td><td>' + dataBR(c['Atualizado em']) + '</td></tr>'; }).join('') +
+  $('#tabClientes').innerHTML = ls.length ? '<table><thead><tr><th>Nome</th><th>Cidade</th><th>Procura / vende</th><th>Etapa</th><th>Atualizado</th></tr></thead><tbody>' +
+    ls.map(function(c){ return '<tr data-abrir="' + esc(c['ID']) + '"><td><b>' + esc(c['Nome']) + '</b><br>' + esc(c['Telefone']) + '</td><td>' + esc(c['Cidade']) + '</td><td>' +
+      (ehVendedor(c) ? '<span class="tag t-vender">Quer vender</span> ' + esc(c['Veículo oferecido'] || '') : (tagsCli(c) || '—')) + '</td><td>' + (ehVendedor(c) ? '—' : esc(c['Etapa'])) + '</td><td>' + dataBR(c['Atualizado em']) + '</td></tr>'; }).join('') +
     '</tbody></table>' : '<p class="vazio">Nenhum cliente encontrado.</p>';
 }
 
+/* ---------- ESTOQUE ---------- */
 function compativeis(v){
   var preco = Number(v['Preço']) || 0;
   return S.cli.filter(function(c){
-    if (c['Etapa'] === 'Perdido' || c['Tipo'] === 'Quer vender') return false;
+    if (c['Etapa'] === 'Perdido' || ehVendedor(c)) return false;
     var porModelo = String(c['Motorhome de interesse']).indexOf(v['ID']) >= 0;
     var porTipo = v['Categoria'] && cats(c).indexOf(v['Categoria']) >= 0;
     var cabe = !c['Valor até'] || !preco || Number(c['Valor até']) >= preco;
     return porModelo || (porTipo && cabe);
   });
 }
-
 function desenharEstoque(){
+  var h = hojeISO();
   $('#gradeEstoque').innerHTML = S.est.length ? S.est.map(function(v){
-    var f = fotoUrl(fotos(v)[0], 600), n = compativeis(v).length;
+    var f = fotoUrl(fotos(v)[0], 600), n = compativeis(v).length, px = String(v['Próxima atualização'] || '').slice(0,10);
     return '<div class="mh"><div class="capa" style="' + (f ? 'background-image:url(\'' + esc(f) + '\')' : '') + '"><span class="tag">' + esc(v['Situação']) + (String(v['Publicar no site']).toUpperCase() === 'SIM' ? ' · no site' : ' · fora do site') + '</span></div>' +
-      '<div class="corpo"><span class="tag t-cat" style="align-self:flex-start">' + esc(v['Categoria'] || 'Sem categoria') + '</span><b>' + esc(v['Modelo']) + '</b>' +
+      '<div class="corpo"><div>' + (v['Marca'] ? '<span class="tag t-marca">' + esc(v['Marca']) + '</span>' : '') + '<span class="tag t-cat">' + esc(v['Categoria'] || 'Sem categoria') + '</span>' + (v['Onde está'] ? '<span class="tag t-onde">' + esc(v['Onde está']) + '</span>' : '') + '</div><b>' + esc(v['Modelo']) + '</b>' +
       '<span>' + esc(v['Ano'] || '') + (v['Km'] ? ' · ' + Number(v['Km']).toLocaleString('pt-BR') + ' km' : '') + ' · ' + fotos(v).length + ' foto(s)</span>' +
+      (v['Proprietário'] ? '<span>🔑 ' + esc(v['Proprietário']) + '</span>' : '') +
+      (px && v['Situação'] !== 'Vendido' ? '<span class="tag ' + (px <= h ? 'atras' : '') + '" style="align-self:flex-start">Km: atualizar ' + (px <= h ? 'agora' : 'em ' + dataBR(px)) + '</span>' : '') +
       '<div class="preco">' + brl(v['Preço']) + '</div>' +
       '<div class="acoes"><button type="button" class="btn cont" data-veic="' + esc(v['ID']) + '">Editar e fotos</button>' +
-      '<button type="button" class="btn pri" data-int="' + esc(v['ID']) + '">👥 ' + n + ' interessado' + (n === 1 ? '' : 's') + '</button></div></div></div>';
+      (v['Situação'] === 'Vendido' ? '' : '<button type="button" class="btn pri" data-int="' + esc(v['ID']) + '">👥 ' + n + ' interessado' + (n === 1 ? '' : 's') + '</button>' +
+      '<button type="button" class="btn verde" data-div="' + esc(v['ID']) + '">📣 Divulgar</button>') + '</div></div></div>';
   }).join('') : '<p class="vazio">Nenhum motorhome cadastrado.</p>';
 }
 
+/* ---------- AGENDA ---------- */
+function itensDoDia(d){
+  var it = [];
+  S.ag.forEach(function(e){ if (String(e['Data']).slice(0,10) === d) it.push({tipo:e['Tipo'], hora:e['Hora'] || '', txt:e['Título'] || e['Tipo'], ev:e['ID'], feito:e['Feito'] === 'SIM', cor:COR_EV[e['Tipo']]}); });
+  S.cli.forEach(function(c){ if (ativo(c) && !ehVendedor(c) && String(c['Próximo contato'] || '').slice(0,10) === d) it.push({tipo:'Retorno', hora:'', txt:'Retorno: ' + c['Nome'], cli:c['ID'], cor:COR_EV['Retorno']}); });
+  S.est.forEach(function(v){ if (v['Situação'] !== 'Vendido' && String(v['Próxima atualização'] || '').slice(0,10) === d) it.push({tipo:'Atualizar km', hora:'', txt:'Km: ' + nomeMh(v), mh:v['ID'], cor:COR_EV['Atualizar km']}); });
+  return it.sort(function(a,b){ return (a.hora || '99').localeCompare(b.hora || '99'); });
+}
 function desenharAgenda(){
-  var ls = S.cli.filter(function(c){ return retorno(c) || (c['Etapa'] === 'Interessado' && !c['Próximo contato']); })
-    .sort(function(a,b){ return String(a['Próximo contato'] || '0').localeCompare(String(b['Próximo contato'] || '0')); });
-  $('#agenda').innerHTML = ls.length ? '<table><thead><tr><th>Nome</th><th>Etapa</th><th>Retorno</th><th>Procura</th><th></th></tr></thead><tbody>' +
-    ls.map(function(c){ var r = retorno(c);
-      return '<tr data-abrir="' + esc(c['ID']) + '"><td><b>' + esc(c['Nome']) + '</b><br>' + esc(c['Telefone']) + '</td><td>' + esc(c['Etapa']) + '</td>' +
-      '<td>' + (c['Próximo contato'] ? '<span class="tag ' + r + '">' + dataBR(c['Próximo contato']) + '</span>' : '<span class="tag atras">Responder</span>') + '</td>' +
-      '<td>' + (tagsCli(c) || esc(c['Motorhome de interesse'] || '')) + '</td>' +
-      '<td style="white-space:nowrap"><a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a></td></tr>';
-    }).join('') + '</tbody></table>' : '<p style="font-size:1.1rem">✅ Tudo em dia! Nenhum retorno pendente.</p>';
+  if (!S.mes) { var n = new Date(); S.mes = new Date(n.getFullYear(), n.getMonth(), 1); }
+  if (!S.diaSel) S.diaSel = hojeISO();
+  var m = S.mes, ini = new Date(m.getFullYear(), m.getMonth(), 1 - m.getDay()), h = hojeISO(), html = '';
+  $('#mesTit').textContent = m.toLocaleDateString('pt-BR', {month:'long', year:'numeric'}).replace(/^./, function(x){ return x.toUpperCase(); });
+  for (var i = 0; i < 42; i++) {
+    var d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), ds = iso(d), it = itensDoDia(ds);
+    if (i === 35 && d.getMonth() !== m.getMonth()) break;
+    html += '<button type="button" class="dia' + (d.getMonth() !== m.getMonth() ? ' fora' : '') + (ds === h ? ' hoje-d' : '') + (ds === S.diaSel ? ' sel' : '') + '" data-dia="' + ds + '"><span class="n">' + d.getDate() + '</span>' +
+      it.slice(0,3).map(function(x){ return '<span class="ev" style="background:' + x.cor + (x.feito ? ';opacity:.5' : '') + '">' + esc((x.hora ? x.hora + ' ' : '') + x.txt) + '</span>'; }).join('') +
+      (it.length > 3 ? '<span class="mais">+' + (it.length - 3) + '</span>' : (it.length ? '<span class="mais" style="display:none">' + it.length + '</span>' : '')) + '</button>';
+  }
+  $('#calDias').innerHTML = html;
+  var sd = new Date(S.diaSel + 'T12:00'), li = itensDoDia(S.diaSel);
+  $('#diaTit').textContent = sd.toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'}).replace(/^./, function(x){ return x.toUpperCase(); });
+  $('#diaLista').innerHTML = li.length ? li.map(function(x){
+    var at = x.ev ? 'data-ev="' + esc(x.ev) + '"' : x.cli ? 'data-retorno="' + esc(x.cli) + '"' : 'data-veic="' + esc(x.mh) + '"';
+    return '<div class="item" ' + at + '><span class="hora">' + esc(x.hora || '—') + '</span><div style="flex:1' + (x.feito ? ';text-decoration:line-through;opacity:.6' : '') + '"><span class="tag" style="background:' + x.cor + ';color:#fff">' + esc(x.tipo) + '</span><br>' + esc(x.txt) + '</div></div>';
+  }).join('') : '<p style="color:#555;margin:0">Nada marcado neste dia.</p>';
+}
+$('#mesAnt').onclick = function(){ S.mes = new Date(S.mes.getFullYear(), S.mes.getMonth() - 1, 1); desenharAgenda(); };
+$('#mesProx').onclick = function(){ S.mes = new Date(S.mes.getFullYear(), S.mes.getMonth() + 1, 1); desenharAgenda(); };
+$('#calDias').onclick = function(e){ var b = e.target.closest('[data-dia]'); if (b){ S.diaSel = b.dataset.dia; desenharAgenda(); if (window.innerWidth < 1000) $('#diaTit').scrollIntoView({behavior:'smooth'}); } };
+$('#novoEv').onclick = function(){ abrirEvento(null, {'Data': S.diaSel || hojeISO()}); };
+$('#novoEvDia').onclick = function(){ abrirEvento(null, {'Data': S.diaSel || hojeISO()}); };
+
+function abrirEvento(id, pre){
+  var novo = !id, e = novo ? Object.assign({'Tipo':'Visita','Feito':'NÃO','Data':hojeISO()}, pre || {}) : S.ag.filter(function(x){ return String(x['ID']) === String(id); })[0];
+  if (!e) return;
+  var f = $('#fEv'), tipoSel = e['Tipo'];
+  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.3rem">' + (novo ? 'Novo compromisso' : 'Compromisso') + '</h2><button class="btn cont peq" type="button" id="xEv">Fechar ✕</button></div><div class="mb">' +
+    '<div class="todo"><span class="rot">Tipo</span><div class="tipos-ev">' + TIPOS_EV.map(function(t){ return '<button type="button" style="--c:' + COR_EV[t] + '" aria-pressed="' + (t === tipoSel) + '">' + t + '</button>'; }).join('') + '</div></div>' +
+    '<div class="todo"><label for="eTit">O que é</label><input id="eTit" value="' + esc(e['Título']) + '" placeholder="Ex.: Visita do Paulo para ver o Santo Inácio"></div>' +
+    '<div><label for="eData">Dia</label><input id="eData" type="date" value="' + esc(String(e['Data']).slice(0,10)) + '"></div>' +
+    '<div><label for="eHora">Hora <span style="font-weight:400">(opcional)</span></label><input id="eHora" type="time" value="' + esc(e['Hora']) + '"></div>' +
+    '<div><label for="eCli">Cliente <span style="font-weight:400">(opcional)</span></label><select id="eCli"><option value="">—</option>' + S.cli.slice().sort(function(a,b){ return String(a['Nome']).localeCompare(String(b['Nome'])); }).map(function(c){ return '<option value="' + esc(c['ID']) + '"' + (String(c['ID']) === String(e['Cliente ID']) ? ' selected' : '') + '>' + esc(c['Nome']) + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="eMh">Motorhome <span style="font-weight:400">(opcional)</span></label><select id="eMh"><option value="">—</option>' + S.est.filter(function(v){ return v['Situação'] !== 'Vendido'; }).map(function(v){ return '<option value="' + esc(v['ID']) + '"' + (String(v['ID']) === String(e['Motorhome ID']) ? ' selected' : '') + '>' + esc(nomeMh(v)) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="todo"><label for="eNotas">Anotações</label>' + comVoz('<textarea id="eNotas">' + esc(e['Notas']) + '</textarea>', 'eNotas') + '</div>' +
+    (novo ? '' : '<div class="todo"><label style="display:flex;gap:10px;align-items:center;font-size:1.05rem"><input type="checkbox" id="eFeito" style="width:26px;height:26px;min-height:0"' + (e['Feito'] === 'SIM' ? ' checked' : '') + '> Já foi feito</label></div>') +
+    '</div><div class="mf">' + (novo ? '' : '<button type="button" class="btn perigo" id="delEv" style="margin-right:auto">Excluir</button>') + '<button type="button" class="btn cont" id="cancEv">Cancelar</button><button type="button" class="btn pri" id="salvarEv">Salvar</button></div>';
+  $$('.tipos-ev button', f).forEach(function(b){ b.onclick = function(){ tipoSel = b.textContent; $$('.tipos-ev button', f).forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); }; });
+  $('#xEv').onclick = $('#cancEv').onclick = function(){ $('#dEv').close(); };
+  if (!novo) $('#delEv').onclick = function(){
+    if (!confirm('Excluir este compromisso?')) return;
+    api('POST', {acao:'excluirEvento', id:e['ID']}).then(function(){ $('#dEv').close(); toast('Excluído'); return carregar(); }).catch(function(err){ alert(err.message); });
+  };
+  $('#salvarEv').onclick = function(){
+    var d = {'Tipo':tipoSel, 'Título':$('#eTit').value.trim(), 'Data':$('#eData').value, 'Hora':$('#eHora').value, 'Cliente ID':$('#eCli').value, 'Motorhome ID':$('#eMh').value, 'Notas':$('#eNotas').value.trim()};
+    if (!d['Data']) return alert('Escolha o dia.');
+    if (!d['Título']) { var c = achaCli(d['Cliente ID']); d['Título'] = tipoSel + (c ? ' · ' + c['Nome'] : ''); }
+    if (!novo) { d['ID'] = e['ID']; d['Feito'] = $('#eFeito').checked ? 'SIM' : 'NÃO'; }
+    var bt = this; bt.disabled = true; bt.textContent = 'Salvando…';
+    api('POST', {acao:'salvarEvento', evento:d}).then(function(){ $('#dEv').close(); toast('Agenda salva'); S.diaSel = d['Data']; S.mes = new Date(d['Data'].slice(0,4), d['Data'].slice(5,7) - 1, 1); return carregar(); })
+      .catch(function(err){ alert('Não foi possível salvar: ' + err.message); bt.disabled = false; bt.textContent = 'Salvar'; });
+  };
+  if (!$('#dEv').open) $('#dEv').showModal();
 }
 
-// Arrastar e soltar
+/* ---------- Cliques gerais ---------- */
 var arrastando = null;
 document.addEventListener('dragstart', function(e){ var c = e.target.closest && e.target.closest('.lead'); if (c){ arrastando = c.dataset.id; e.dataTransfer.setData('text/plain', arrastando); } });
 document.addEventListener('dragover', function(e){ var col = e.target.closest && e.target.closest('.col'); if (col && arrastando){ e.preventDefault(); $$('.col').forEach(function(x){ x.classList.toggle('sobre', x === col); }); } });
@@ -384,12 +653,33 @@ document.addEventListener('drop', function(e){ var col = e.target.closest && e.t
 document.addEventListener('dragend', function(){ arrastando = null; $$('.col').forEach(function(x){ x.classList.remove('sobre'); }); });
 
 document.addEventListener('click', function(e){
-  if (e.target.closest('a')) return;
+  if (e.target.closest('a') || e.target.closest('dialog')) return;
   var a = e.target.closest('[data-abrir]'); if (a) return abrirCli(a.dataset.abrir);
+  var rt = e.target.closest('[data-retorno]'); if (rt) return abrirCli(rt.dataset.retorno, null, true);
   var v = e.target.closest('[data-avancar]'); if (v){ var c = achaCli(v.dataset.avancar); return mover(c['ID'], ETAPAS[ETAPAS.indexOf(c['Etapa']) + 1]); }
   var ve = e.target.closest('[data-veic]'); if (ve) return abrirVeic(ve.dataset.veic);
   var it = e.target.closest('[data-int]'); if (it) return abrirInteressados(it.dataset.int);
+  var dv = e.target.closest('[data-div]'); if (dv) return abrirDivulgar(dv.dataset.div);
+  var ev = e.target.closest('[data-ev]'); if (ev) return abrirEvento(ev.dataset.ev);
+  var fe = e.target.closest('[data-feito]'); if (fe) return marcarFeito(fe);
+  var km = e.target.closest('[data-km]'); if (km) return salvarKm(km);
+  var cm = e.target.closest('[data-cadmh]'); if (cm){ var vc = achaCli(cm.dataset.cadmh); return abrirVeic(null, {'Proprietário':vc['Nome'], 'Telefone do proprietário':vc['Telefone'], 'Onde está':'Com o proprietário', 'Descrição':vc['Veículo oferecido'] || '', 'Publicar no site':'NÃO'}); }
 });
+
+function marcarFeito(bt){
+  var e = S.ag.filter(function(x){ return String(x['ID']) === bt.dataset.feito; })[0]; if (!e) return;
+  bt.classList.add('ok'); bt.textContent = '✓'; bt.closest('.tarefa').classList.add('feito');
+  e['Feito'] = 'SIM'; e['Feito em'] = hojeISO() + 'T' + new Date().toTimeString().slice(0,5);
+  api('POST', {acao:'salvarEvento', evento:{'ID':e['ID'], 'Feito':'SIM'}}).then(function(){ toast('Feito!'); setTimeout(desenhar, 600); })
+    .catch(function(err){ e['Feito'] = 'NÃO'; alert('Não foi possível salvar: ' + err.message); desenhar(); });
+}
+function salvarKm(bt){
+  var v = achaVeic(bt.dataset.km), inp = $('#km-' + CSS.escape(bt.dataset.km)), km = inp ? inp.value : '';
+  if (!km && !confirm('Salvar sem mudar a km? (conta como conferido hoje)')) return;
+  bt.disabled = true; bt.textContent = 'Salvando…';
+  api('POST', {acao:'atualizarKm', id:v['ID'], km:km}).then(function(){ toast('Km atualizada'); return carregar(); })
+    .catch(function(err){ alert(err.message); bt.disabled = false; bt.textContent = 'Salvar km'; });
+}
 
 function mover(id, etapa){
   var c = achaCli(id); if (!c || c['Etapa'] === etapa) return;
@@ -399,7 +689,7 @@ function mover(id, etapa){
     .catch(function(err){ c['Etapa'] = antes; desenhar(); alert('Não foi possível salvar: ' + err.message); });
 }
 
-// Ditado por voz
+/* ---------- Voz ---------- */
 var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 function ditar(alvo, botao){
   if (!Rec) return alert('O ditado por voz funciona no Google Chrome (computador ou celular).');
@@ -415,7 +705,6 @@ function ditar(alvo, botao){
 document.addEventListener('click', function(e){ var m = e.target.closest('.mic'); if (m){ e.preventDefault(); ditar($('#' + m.dataset.alvo), m); } });
 function comVoz(html, id){ return '<div class="comvoz">' + html + '<button type="button" class="mic" data-alvo="' + id + '" title="Ditar por voz" aria-label="Ditar por voz">🎤</button></div>'; }
 
-// Cadastro por voz
 $('#cadVoz').onclick = function(){
   if (!Rec) return alert('O cadastro por voz funciona no Google Chrome (computador ou celular).');
   var r = new Rec(), txt = ''; r.lang = 'pt-BR'; r.continuous = true; r.interimResults = true;
@@ -437,69 +726,97 @@ function interpretar(t){
   if (cid) o['Cidade'] = cap(cid[1]);
   var mail = t.replace(/\s+arroba\s+/gi, '@').replace(/\s+ponto\s+/gi, '.').match(/[\w.\-]+@[\w\-]+\.[\w.]+/); if (mail) o['E-mail'] = mail[0].toLowerCase();
   var low = t.toLowerCase(), it = [];
-  if (/integral/.test(low)) it.push(/compact|pequen/.test(low) ? 'Integral compacto' : 'Integral grande');
-  if (/capuchino/.test(low)) it.push('Capuchino');
-  if (/\bvan\b|camper/.test(low)) it.push('Van / Camper');
-  if (/4\s?x\s?4|quatro por quatro|off.?road/.test(low)) it.push('4x4 / Off-road');
-  if (/trailer|reboque/.test(low)) it.push('Trailer');
+  if (/grande|integral|4\s?x\s?4|quatro por quatro|off.?road/.test(low)) it.push('Grande');
+  if (/m[ée]dio/.test(low)) it.push('Médio');
+  if (/compact|\bvan\b|pequen/.test(low)) it.push('Compacto');
   o['Interesses'] = it.join(', ');
+  if (/quer vender|vender o (dele|dela|seu)|vendendo/.test(low)) o['Tipo'] = 'Quer vender';
   var val = low.match(/at[ée]\s+(\d+(?:[.,]\d+)?)\s*(mil|milh)/);
   if (val) { var n = parseFloat(val[1].replace(',', '.')) * (val[2] === 'mil' ? 1000 : 1000000); var f = FAIXAS.filter(function(x){ return Number(x[0]) >= n; })[0]; o['Valor até'] = f ? f[0] : String(n); }
   return o;
 }
 
-// Modal de cliente
-function abrirCli(id, pre){
+/* ---------- Modal de cliente ---------- */
+function abrirCli(id, pre, focoRetorno){
   var novo = !id, c = novo ? Object.assign({'Tipo':'Quer comprar','Etapa':'Interessado','Origem':'WhatsApp'}, pre || {}) : achaCli(id);
   if (!c) return;
-  var selCats = cats(c);
+  var selCats = cats(c), vend = ehVendedor(c);
   var opVeic = '<option value="">—</option>' + S.est.filter(function(v){ return v['Situação'] !== 'Vendido'; }).map(function(v){
-    var val = v['Modelo'] + ' (' + v['ID'] + ')'; return '<option value="' + esc(val) + '"' + (String(c['Motorhome de interesse']).indexOf(v['ID']) >= 0 ? ' selected' : '') + '>' + esc(v['Modelo']) + ' — ' + brl(v['Preço']) + '</option>'; }).join('');
+    var val = nomeMh(v) + ' (' + v['ID'] + ')'; return '<option value="' + esc(val) + '"' + (String(c['Motorhome de interesse']).indexOf(v['ID']) >= 0 ? ' selected' : '') + '>' + esc(nomeMh(v)) + ' — ' + brl(v['Preço']) + '</option>'; }).join('');
   var mhLivre = c['Motorhome de interesse'] && !/MH-/.test(c['Motorhome de interesse']) ? c['Motorhome de interesse'] : '';
+  var mh = mhDoCli(c);
+  var meusMh = vend ? S.est.filter(function(v){ var t = String(c['Telefone']).replace(/\D/g,'').slice(-8); return t && String(v['Telefone do proprietário'] || '').replace(/\D/g,'').slice(-8) === t; }) : [];
   var hist = novo ? [] : S.hist.filter(function(h){ return String(h['Cliente ID']) === String(c['ID']); }).reverse();
+  var mostrarRetorno = !novo && !vend && ativo(c);
   var f = $('#fCli');
   f.innerHTML = '<div class="mhd"><h2 style="font-size:1.3rem">' + (novo ? 'Novo cliente' : esc(c['Nome'])) + '</h2><button class="btn cont peq" type="button" id="xCli">Fechar ✕</button></div><div class="mb">' +
-    (novo ? '' : '<div class="todo"><span class="rot">Etapa do funil</span><div class="etapas-rapidas">' + ETAPAS.map(function(et){ return '<button type="button" data-et="' + et + '" style="--c:' + COR[et] + '" aria-pressed="' + (et === c['Etapa']) + '">' + et + '</button>'; }).join('') + '</div></div>') +
+    (mostrarRetorno ? '<div class="todo retorno-box" id="boxRet"><h3>📞 Registrar contato de hoje</h3>' + comVoz('<input id="rNota" placeholder="O que conversaram? Ex.: ainda está analisando, vai falar com a esposa">', 'rNota') +
+      '<div class="linha"><div><label for="rData" class="rot">Próximo retorno</label><input id="rData" type="date" value="' + maisDias(5) + '"></div>' +
+      '<button type="button" class="btn" style="background:#C4A35A;color:#15181B" data-res="Follow-up">Continua em follow-up</button>' +
+      '<button type="button" class="btn" style="background:#D9692E;color:#fff" data-res="Quente">🔥 Quente</button>' +
+      '<button type="button" class="btn verde" data-res="Fechamento">✅ Fechar negócio</button>' +
+      '<button type="button" class="btn perigo" data-res="Perdido">Perdido</button></div></div>' : '') +
+    (novo || vend ? '' : '<div class="todo"><span class="rot">Etapa do funil</span><div class="etapas-rapidas">' + ETAPAS.map(function(et){ return '<button type="button" data-et="' + et + '" style="--c:' + COR[et] + '" aria-pressed="' + (et === c['Etapa']) + '">' + et + '</button>'; }).join('') + '</div></div>') +
     '<div><label for="cNome">Nome *</label><input id="cNome" value="' + esc(c['Nome']) + '" autocomplete="off"></div>' +
     '<div><label for="cTel">Telefone / WhatsApp *</label><input id="cTel" type="tel" value="' + esc(c['Telefone']) + '"></div>' +
     '<div><label for="cCid">Cidade</label><input id="cCid" value="' + esc(c['Cidade']) + '"></div>' +
     '<div><label for="cMail">E-mail</label><input id="cMail" type="email" value="' + esc(c['E-mail']) + '"></div>' +
-    '<div class="todo"><span class="rot">Procura</span><div class="togs" id="cCats">' + CATS.map(function(x){ return '<button type="button" aria-pressed="' + (selCats.indexOf(x) >= 0) + '">' + esc(x) + '</button>'; }).join('') + '</div></div>' +
-    '<div><label for="cValor">Investe até</label><select id="cValor">' + FAIXAS.map(function(x){ return '<option value="' + x[0] + '"' + (String(c['Valor até'] || '') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
-    '<div><label for="cMh">Motorhome de interesse</label><select id="cMh">' + opVeic + '</select></div>' +
-    '<div><label for="cTipo">Tipo</label><select id="cTipo">' + ['Quer comprar','Quer vender','Dúvida'].map(function(x){ return '<option' + (x === c['Tipo'] ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' +
-    '<div><label for="cVeic">Veículo que quer vender</label><input id="cVeic" value="' + esc(c['Veículo oferecido']) + '" placeholder="Modelo, ano, km, valor"></div>' +
-    '<div><label for="cProx">Próximo retorno</label><input id="cProx" type="date" value="' + esc(String(c['Próximo contato'] || '').slice(0,10)) + '"></div>' +
-    '<div><label for="cOrig">Como chegou</label><select id="cOrig">' + ['Site','WhatsApp','Telefone','Indicação','Visita na loja','Instagram','Feira / evento','Outro'].map(function(x){ return '<option' + (x === c['Origem'] ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="cTipo">É</label><select id="cTipo">' + [['Quer comprar','Comprador'],['Quer vender','Vendedor (dono de motorhome)'],['Dúvida','Só dúvida']].map(function(x){ return '<option value="' + x[0] + '"' + (x[0] === c['Tipo'] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
+    '<div><label for="cOrig">Como chegou</label><select id="cOrig">' + ['Site','WhatsApp','Telefone','Indicação','Visita na loja','Instagram','YouTube','Feira / evento','Outro'].map(function(x){ return '<option' + (x === c['Origem'] ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' +
+    '<div class="todo so-comp"><span class="rot">Procura motorhome</span><div class="togs" id="cCats">' + CATS.map(function(x){ return '<button type="button" data-v="' + x + '" aria-pressed="' + (selCats.indexOf(x) >= 0) + '">' + esc(x) + ' <span style="font-weight:400">(' + CAT_DICA[x] + ')</span></button>'; }).join('') + '</div></div>' +
+    '<div class="so-comp"><label for="cValor">Investe até</label><select id="cValor">' + FAIXAS.map(function(x){ return '<option value="' + x[0] + '"' + (String(c['Valor até'] || '') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></div>' +
+    '<div class="so-comp"><label for="cMh">Motorhome de interesse</label><select id="cMh">' + opVeic + '</select></div>' +
+    (mh && mh['Proprietário'] ? '<div class="todo so-comp dono">🔑 <span>Dono do ' + esc(nomeMh(mh)) + ': <b>' + esc(mh['Proprietário']) + '</b></span>' + (mh['Telefone do proprietário'] ? '<a class="btn zap peq" target="_blank" rel="noopener" href="' + esc(waNum(mh['Telefone do proprietário'], 'Olá, ' + String(mh['Proprietário']).split(' ')[0] + '! Aqui é o Gabriel, da Gabriel Motorhomes.')) + '">WhatsApp do dono</a>' : '') + '</div>' : '') +
+    '<div class="so-vend"><label for="cVeic">Motorhome que quer vender</label><input id="cVeic" value="' + esc(c['Veículo oferecido']) + '" placeholder="Marca, modelo, ano, km, valor"></div>' +
+    (vend ? '<div class="todo so-vend dono">' + (meusMh.length ? '🚐 Motorhome(s) dele no estoque: ' + meusMh.map(function(v){ return '<button type="button" class="btn cont peq" data-veic2="' + esc(v['ID']) + '">' + esc(nomeMh(v)) + '</button>'; }).join(' ') : 'Ainda não tem motorhome cadastrado no estoque.') + '<button type="button" class="btn pri peq" id="cadMhDono">+ Cadastrar motorhome dele</button></div>' : '') +
+    '<div class="so-comp"><label for="cProx">Próximo retorno</label><input id="cProx" type="date" value="' + esc(String(c['Próximo contato'] || '').slice(0,10)) + '"></div>' +
     '<div class="todo"><label for="cDesc">História do cliente <span style="font-weight:400">(quem é, família, amigos em comum, o que conversaram…)</span></label>' + comVoz('<textarea id="cDesc">' + esc(c['Descrição']) + (mhLivre ? '\nInteresse: ' + esc(mhLivre) : '') + '</textarea>', 'cDesc') + '</div>' +
     (novo ? '' :
       '<div class="todo"><span class="rot">Andamento</span><div class="nota-nova">' + comVoz('<input id="cNota" placeholder="Ex.: Liguei, vai ver o motorhome sábado">', 'cNota') + '<button type="button" class="btn verde" id="addNota">Anotar</button></div>' +
       '<div class="linha-tempo" style="margin-top:8px">' + (hist.length ? hist.map(function(h){ return '<div><small>' + dataHoraBR(h['Data']) + ' · ' + esc(h['Tipo']) + '</small><br>' + (h['Para'] && h['Tipo'] === 'Etapa' ? 'Etapa: ' + esc(h['De'] || '—') + ' → <b>' + esc(h['Para']) + '</b> ' : '') + esc(h['Nota']) + '</div>'; }).join('') : '<div>Sem anotações ainda.</div>') + '</div></div>' +
       '<div class="todo"><span class="rot">Contato</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn zap" target="_blank" rel="noopener" href="' + esc(wa(c)) + '">WhatsApp</a><a class="btn cont" href="tel:+' + fone(c['Telefone']) + '">Ligar</a>' +
       (c['E-mail'] ? '<a class="btn cont" href="mailto:' + esc(c['E-mail']) + '">E-mail</a>' : '') +
-      '<select id="cEnviar" style="width:auto;flex:1;min-width:200px"><option value="">Enviar um motorhome…</option>' + S.est.filter(function(v){ return v['Situação'] !== 'Vendido'; }).map(function(v){ return '<option value="' + esc(v['ID']) + '">' + esc(v['Modelo']) + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="btn cont" id="agVisita">📅 Agendar visita</button>' +
+      (vend ? '' : '<select id="cEnviar" style="width:auto;flex:1;min-width:200px"><option value="">Enviar um motorhome…</option>' + S.est.filter(function(v){ return v['Situação'] !== 'Vendido'; }).map(function(v){ return '<option value="' + esc(v['ID']) + '">' + esc(nomeMh(v)) + '</option>'; }).join('') + '</select>') +
       '</div><p style="margin:8px 0 0;color:#555;font-size:.9rem">Entrou em ' + dataBR(c['Data']) + ' · ' + esc(c['Origem'] || '') + '</p></div>') +
     '</div><div class="mf"><button type="button" class="btn cont" id="cancCli">Cancelar</button><button type="button" class="btn pri" id="salvarCli">Salvar</button></div>';
   var etapaSel = c['Etapa'];
+  function ajustaTipo(){ var vd = $('#cTipo').value === 'Quer vender'; $$('.so-comp', f).forEach(function(x){ x.hidden = vd; }); $$('.so-vend', f).forEach(function(x){ x.hidden = !vd; }); }
+  $('#cTipo').onchange = ajustaTipo; ajustaTipo();
   $$('.etapas-rapidas button', f).forEach(function(b){ b.onclick = function(){ etapaSel = b.dataset.et; $$('.etapas-rapidas button', f).forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); }; });
   $$('#cCats button', f).forEach(function(b){ b.onclick = function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }; });
   $('#xCli').onclick = $('#cancCli').onclick = function(){ $('#dCli').close(); };
+  $$('[data-veic2]', f).forEach(function(b){ b.onclick = function(){ $('#dCli').close(); abrirVeic(b.dataset.veic2); }; });
+  if ($('#cadMhDono')) $('#cadMhDono').onclick = function(){ $('#dCli').close(); abrirVeic(null, {'Proprietário':c['Nome'], 'Telefone do proprietário':c['Telefone'], 'Onde está':'Com o proprietário', 'Descrição':c['Veículo oferecido'] || '', 'Publicar no site':'NÃO'}); };
+  $$('[data-res]', f).forEach(function(b){ b.onclick = function(){
+    var res = b.dataset.res, nota = $('#rNota').value.trim(), data = $('#rData').value;
+    var fecha = res === 'Fechamento' || res === 'Perdido';
+    if (!fecha && !data) return alert('Escolha a data do próximo retorno.');
+    if (res === 'Perdido' && !confirm('Marcar ' + c['Nome'] + ' como perdido?')) return;
+    var campos = {'Etapa':res, 'Próximo contato': fecha ? '' : data};
+    $$('[data-res]', f).forEach(function(x){ x.disabled = true; });
+    api('POST', {acao:'atualizarCliente', id:c['ID'], campos:campos, nota: nota || ('Contato feito' + (fecha ? '' : ' · próximo retorno ' + dataBR(data))), tipoNota:'Retorno'})
+      .then(function(){ $('#dCli').close(); toast(c['Nome'] + ': ' + res + (fecha ? '' : ' · retorno ' + dataBR(data))); return carregar(); })
+      .catch(function(err){ alert('Não foi possível salvar: ' + err.message); $$('[data-res]', f).forEach(function(x){ x.disabled = false; }); });
+  }; });
   if (!novo) {
     $('#addNota').onclick = function(){
       var t = $('#cNota').value.trim(); if (!t) return;
       var bt = this; bt.disabled = true;
       api('POST', {acao:'anotar', id:c['ID'], nota:t}).then(function(){
-        S.hist.push({'Data': new Date().toISOString().slice(0,16), 'Cliente ID': c['ID'], 'Tipo':'Anotação', 'Nota': t});
+        S.hist.push({'Data': hojeISO() + 'T' + new Date().toTimeString().slice(0,5), 'Cliente ID': c['ID'], 'Tipo':'Anotação', 'Nota': t});
         toast('Anotado'); abrirCli(c['ID']);
       }).catch(function(err){ alert(err.message); bt.disabled = false; });
     };
-    $('#cEnviar').onchange = function(){ var v = achaVeic(this.value); if (v) enviarMotorhome(v, [c]); this.value = ''; };
+    if ($('#cEnviar')) $('#cEnviar').onchange = function(){ var v = achaVeic(this.value); if (v) abrirInteressados(v['ID'], [c]); this.value = ''; };
+    $('#agVisita').onclick = function(){ $('#dCli').close(); var m = mhDoCli(c); abrirEvento(null, {'Tipo':'Visita', 'Cliente ID':c['ID'], 'Motorhome ID': m ? m['ID'] : '', 'Título':'Visita · ' + c['Nome'] + (m ? ' · ' + nomeMh(m) : ''), 'Data':maisDias(1)}); };
   }
   $('#salvarCli').onclick = function(){
+    var vd = $('#cTipo').value === 'Quer vender';
     var campos = {'Nome':$('#cNome').value.trim(),'Telefone':$('#cTel').value.trim(),'Cidade':$('#cCid').value.trim(),'E-mail':$('#cMail').value.trim(),
-      'Interesses': $$('#cCats button[aria-pressed=true]', f).map(function(b){ return b.textContent; }).join(', '),
-      'Valor até':$('#cValor').value,'Motorhome de interesse':$('#cMh').value,'Tipo':$('#cTipo').value,'Veículo oferecido':$('#cVeic').value.trim(),
-      'Próximo contato':$('#cProx').value,'Origem':$('#cOrig').value,'Descrição':$('#cDesc').value.trim()};
+      'Interesses': vd ? '' : $$('#cCats button[aria-pressed=true]', f).map(function(b){ return b.dataset.v; }).join(', '),
+      'Valor até': vd ? '' : $('#cValor').value,'Motorhome de interesse': vd ? '' : $('#cMh').value,'Tipo':$('#cTipo').value,'Veículo oferecido':$('#cVeic').value.trim(),
+      'Próximo contato': vd ? '' : $('#cProx').value,'Origem':$('#cOrig').value,'Descrição':$('#cDesc').value.trim()};
     if (!campos['Nome'] || !campos['Telefone']) return alert('Preencha nome e telefone.');
     var bt = this; bt.disabled = true; bt.textContent = 'Salvando…';
     var p = novo
@@ -511,21 +828,18 @@ function abrirCli(id, pre){
      .catch(function(err){ alert('Não foi possível salvar: ' + err.message); bt.disabled = false; bt.textContent = 'Salvar'; });
   };
   if (!$('#dCli').open) $('#dCli').showModal();
+  if (focoRetorno && $('#rNota')) setTimeout(function(){ $('#rNota').focus(); }, 50);
 }
 $('#novoCli').onclick = function(){ abrirCli(null); };
 
-// Envio de motorhome (WhatsApp um a um, e-mail em lote)
-function msgPadrao(v){ return 'Chegou um motorhome que combina com o que você procura: ' + v['Modelo'] + (v['Ano'] ? ' ' + v['Ano'] : '') + ', ' + brl(v['Preço']) + '.'; }
-function enviarMotorhome(v, lista){
-  abrirInteressados(v['ID'], lista);
-}
-
+/* ---------- Enviar motorhome aos interessados ---------- */
+function msgPadrao(v){ return 'Chegou um motorhome que combina com o que você procura: ' + nomeMh(v) + (v['Ano'] ? ' ' + v['Ano'] : '') + ', ' + brl(v['Preço']) + '.'; }
 function abrirInteressados(vid, listaFixa){
   var v = achaVeic(vid); if (!v) return;
   var ls = listaFixa || compativeis(v);
   var f = $('#fInt');
-  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.2rem">Enviar: ' + esc(v['Modelo']) + '</h2><button class="btn cont peq" type="button" id="xInt">Fechar ✕</button></div>' +
-    '<div class="mb"><div class="todo">' + (listaFixa ? '' : '<p style="margin:0 0 8px">Clientes que procuram <b>' + esc(v['Categoria'] || 'este tipo') + '</b> e cabem no valor (' + brl(v['Preço']) + '), ou que marcaram este motorhome.</p>') +
+  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.2rem">Enviar: ' + esc(nomeMh(v)) + '</h2><button class="btn cont peq" type="button" id="xInt">Fechar ✕</button></div>' +
+    '<div class="mb"><div class="todo">' + (listaFixa ? '' : '<p style="margin:0 0 8px">Clientes que procuram motorhome <b>' + esc(v['Categoria'] || 'deste tamanho') + '</b> e cabem no valor (' + brl(v['Preço']) + '), ou que marcaram este motorhome.</p>') +
     '<label for="iMsg">Mensagem</label><textarea id="iMsg">' + esc(msgPadrao(v)) + '</textarea>' +
     '<p style="margin:6px 0 0;color:#555;font-size:.9rem">O link com todas as fotos vai junto: ' + esc(linkMh(v)) + '</p></div>' +
     '<div class="todo lista-int">' + (ls.length ? ls.map(function(c){
@@ -536,11 +850,11 @@ function abrirInteressados(vid, listaFixa){
     '<div class="mf"><span class="prog" id="iProg" style="margin-right:auto"></span><button type="button" class="btn pri" id="iMail"' + (ls.some(function(c){ return c['E-mail']; }) ? '' : ' disabled') + '>✉ Enviar e-mail aos marcados</button></div>';
   $('#xInt').onclick = function(){ $('#dInt').close(); };
   $$('[data-zap]', f).forEach(function(a){
-    a.onclick = function(e){
+    a.onclick = function(){
       var c = achaCli(a.dataset.zap);
       a.href = wa(c, 'Olá, ' + primeiro(c) + '! ' + $('#iMsg').value + '\n\nVeja as fotos: ' + linkMh(v));
-      api('POST', {acao:'anotar', id:c['ID'], tipo:'WhatsApp', nota:'Enviado ' + v['Modelo'] + ' (' + v['ID'] + ')'}).catch(function(){});
-      S.hist.push({'Data': new Date().toISOString().slice(0,16), 'Cliente ID': c['ID'], 'Tipo':'WhatsApp', 'Nota':'Enviado ' + v['Modelo']});
+      api('POST', {acao:'anotar', id:c['ID'], tipo:'WhatsApp', nota:'Enviado ' + nomeMh(v) + ' (' + v['ID'] + ')'}).catch(function(){});
+      S.hist.push({'Data': hojeISO() + 'T' + new Date().toTimeString().slice(0,5), 'Cliente ID': c['ID'], 'Tipo':'WhatsApp', 'Nota':'Enviado ' + nomeMh(v)});
       a.textContent = '✓ Enviado';
     };
   });
@@ -555,6 +869,70 @@ function abrirInteressados(vid, listaFixa){
   };
   if (!$('#dInt').open) $('#dInt').showModal();
 }
+
+/* ---------- Divulgar (Instagram) ---------- */
+function textoDivulgar(v){
+  var o = opcs(v);
+  return '🚐 ' + nomeMh(v) + (v['Ano'] ? ' ' + v['Ano'] : '') + '\n\n' +
+    (v['Km'] ? '🛣️ ' + Number(v['Km']).toLocaleString('pt-BR') + ' km\n' : '') +
+    (v['Lugares para dormir'] ? '🛏️ Dorme ' + v['Lugares para dormir'] + ' pessoas\n' : '') +
+    (v['Comprimento (m)'] ? '📏 ' + String(v['Comprimento (m)']).replace('.', ',') + ' m\n' : '') +
+    (v['Câmbio'] ? '⚙️ Câmbio ' + String(v['Câmbio']).toLowerCase() + (v['Combustível'] ? ' · ' + String(v['Combustível']).toLowerCase() : '') + '\n' : '') +
+    (o.length ? '\nItens:\n' + o.map(function(x){ return icone(x) + ' ' + x; }).join('\n') + '\n' : '') +
+    (Number(v['Preço']) > 0 ? '\n💰 ' + brl(v['Preço']) + '\n' : '') +
+    '\n📸 Veja todas as fotos no site (link na bio): gabrielmotorhomes.com.br\n📲 Chame no WhatsApp: ' + (C.TELEFONE_EXIBICAO || '') +
+    '\n\n#motorhome #motorhomes #motorhomeavenda #vidasobrerodas #viagemdemotorhome #gabrielmotorhomes' + (v['Marca'] ? ' #' + String(v['Marca']).normalize('NFD').replace(/[̀-ͯ\s]/g, '').toLowerCase() : '');
+}
+function abrirDivulgar(vid){
+  var v = achaVeic(vid); if (!v) return;
+  var fs = fotos(v), f = $('#fDiv');
+  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.2rem">Divulgar: ' + esc(nomeMh(v)) + '</h2><button class="btn cont peq" type="button" id="xDiv">Fechar ✕</button></div><div class="mb">' +
+    '<div class="todo"><p style="margin:0 0 8px"><b>1.</b> Baixe as fotos (já com a marca d\'água) · <b>2.</b> Copie o texto · <b>3.</b> Abra o Instagram e publique.</p></div>' +
+    '<div class="todo"><span class="rot">Fotos</span>' + (fs.length ? '<div class="fotos-d">' + fs.map(function(x, k){ return '<a href="' + esc(fotoUrl(x, 1600)) + '" target="_blank" rel="noopener" data-baixar="' + k + '" style="background-image:url(\'' + esc(fotoUrl(x, 300)) + '\')"><span>⬇ Foto ' + (k + 1) + '</span></a>'; }).join('') + '</div><button type="button" class="btn cont peq" id="baixarTodas" style="margin-top:8px">⬇ Baixar todas</button>' : '<p>Este motorhome ainda não tem fotos.</p>') + '</div>' +
+    '<div class="todo"><label for="dTxt">Texto para a publicação</label><textarea id="dTxt" class="divulgar-txt">' + esc(textoDivulgar(v)) + '</textarea></div>' +
+    '</div><div class="mf"><span class="prog" id="dProg" style="margin-right:auto"></span>' + (navigator.share ? '<button type="button" class="btn cont" id="dShare">Compartilhar…</button>' : '') +
+    '<button type="button" class="btn pri" id="dCopiar">📋 Copiar texto</button><a class="btn verde" href="https://www.instagram.com/" target="_blank" rel="noopener">Abrir Instagram</a></div>';
+  $('#xDiv').onclick = function(){ $('#dDiv').close(); };
+  function baixar(k){
+    var nome = (nomeMh(v) + ' ' + (k + 1)).replace(/[^\wÀ-ú ]+/g, '').trim() + '.jpg';
+    return fetch(fotoUrl(fs[k], 1600)).then(function(r){ if (!r.ok) throw 0; return r.blob(); }).then(function(b){
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    });
+  }
+  $$('[data-baixar]', f).forEach(function(a){ a.onclick = function(e){ e.preventDefault(); baixar(+a.dataset.baixar).catch(function(){ window.open(a.href, '_blank'); }); }; });
+  if ($('#baixarTodas')) $('#baixarTodas').onclick = function(){
+    var k = 0; $('#dProg').textContent = 'Baixando…';
+    (function prox(){ if (k >= fs.length) { $('#dProg').textContent = '✓ ' + fs.length + ' foto(s) baixada(s)'; return; } baixar(k).then(function(){ k++; setTimeout(prox, 400); }).catch(function(){ $('#dProg').textContent = 'Toque em cada foto para abrir e salvar.'; }); })();
+  };
+  $('#dCopiar').onclick = function(){
+    var t = $('#dTxt').value;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast('Texto copiado! Agora é só colar no Instagram.'); })
+      .catch(function(){ $('#dTxt').select(); document.execCommand('copy'); toast('Texto copiado'); });
+  };
+  if ($('#dShare')) $('#dShare').onclick = function(){ navigator.share({title: nomeMh(v), text: $('#dTxt').value, url: linkMh(v)}).catch(function(){}); };
+  if (!$('#dDiv').open) $('#dDiv').showModal();
+}
+
+/* ---------- Backup ---------- */
+$('#btBackup').onclick = function(){
+  var f = $('#fBk');
+  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.2rem">💾 Backup</h2><button class="btn cont peq" type="button" id="xBk">Fechar ✕</button></div><div class="mb"><div class="todo">' +
+    '<p style="margin-top:0"><b>Backup automático:</b> todo dia de madrugada o sistema guarda uma cópia completa (clientes, estoque, agenda e histórico) no Google Drive, na pasta <i>Gabriel Motorhomes - Backups</i>. As cópias ficam guardadas por 30 dias.</p>' +
+    '<p>Último backup automático: <b>' + (S.ultimoBackup ? dataHoraBR(new Date(S.ultimoBackup).toLocaleString('sv').replace(' ', 'T')) : 'ainda não feito') + '</b></p>' +
+    '<p><b>Backup no HD externo:</b> conecte o HD, clique no botão abaixo e salve o arquivo Excel no HD.</p>' +
+    '<button type="button" class="btn pri" id="baixarBk">⬇ Baixar backup agora (Excel)</button><p class="prog" id="bkProg"></p></div></div>';
+  $('#xBk').onclick = function(){ $('#dBk').close(); };
+  $('#baixarBk').onclick = function(){
+    var bt = this; bt.disabled = true; $('#bkProg').textContent = 'Gerando o arquivo…';
+    api('POST', {acao:'backup'}).then(function(r){
+      var bin = atob(r.base64), arr = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([arr], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); a.download = r.nome;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+      $('#bkProg').textContent = '✓ Arquivo baixado: ' + r.nome; bt.disabled = false;
+    }).catch(function(err){ $('#bkProg').textContent = ''; alert(err.message); bt.disabled = false; });
+  };
+  if (!$('#dBk').open) $('#dBk').showModal();
+};
 
 // Marca d'água e redimensionamento das fotos
 function marcaDagua(ctx, W, H){
@@ -594,26 +972,52 @@ function prepararFoto(file){
   });
 }
 
-// Modal do motorhome
-var CAMPOS_V = [['Modelo','text'],['Categoria','sel:' + CATS.join('|')],['Situação','sel:Disponível|Reservado|Vendido'],['Publicar no site','sel:SIM|NÃO'],
+/* ---------- Modal do motorhome ---------- */
+var CAMPOS_V = [['Marca','marca'],['Modelo','text'],['Categoria','sel:' + CATS.join('|')],['Situação','sel:Disponível|Reservado|Vendido'],['Publicar no site','sel:SIM|NÃO'],
   ['Preço','number'],['Destaque','sel:NÃO|SIM'],['Ano','number'],['Km','number'],['Lugares para dormir','number'],['Comprimento (m)','text'],
-  ['Combustível','sel:Diesel|Gasolina|Flex'],['Câmbio','sel:Manual|Automático'],['Origem','sel:Próprio|Consignado'],['Vídeo YouTube','url'],['Descrição','area']];
+  ['Combustível','sel:Diesel|Gasolina|Flex'],['Câmbio','sel:Manual|Automático'],['Onde está','sel:' + ONDE.join('|')],['Próxima atualização','date'],
+  ['Proprietário','text'],['Telefone do proprietário','tel'],['Vídeo YouTube','url'],['Descrição','area']];
 function campo(nome, tipo, valor, id){
   var v = valor == null ? '' : valor, cl = tipo === 'area' ? ' class="todo"' : '';
-  var h = '<div' + cl + '><label for="' + id + '">' + esc(nome) + '</label>';
-  if (tipo.indexOf('sel:') === 0) h += '<select id="' + id + '">' + tipo.slice(4).split('|').map(function(o){ return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+  var rot = nome === 'Próxima atualização' ? 'Próxima atualização da km' : nome === 'Proprietário' ? 'Dono (proprietário)' : nome;
+  var h = '<div' + cl + '><label for="' + id + '">' + esc(rot) + '</label>';
+  if (tipo === 'marca') h += '<div class="lin-sel"><select id="' + id + '"><option value="">—</option>' + S.listas.marcas.map(function(m){ return '<option' + (m.nome === v ? ' selected' : '') + '>' + esc(m.nome) + '</option>'; }).join('') + (v && !S.listas.marcas.some(function(m){ return m.nome === v; }) ? '<option selected>' + esc(v) + '</option>' : '') + '</select><button type="button" class="btn cont peq" id="novaMarca" title="Cadastrar nova marca">+</button></div>';
+  else if (tipo.indexOf('sel:') === 0) h += '<select id="' + id + '">' + tipo.slice(4).split('|').map(function(o){ return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
   else if (tipo === 'area') h += comVoz('<textarea id="' + id + '">' + esc(v) + '</textarea>', id);
-  else h += '<input id="' + id + '" type="' + tipo + '" value="' + esc(v) + '"' + (tipo === 'url' ? ' placeholder="Cole o link do vídeo no YouTube"' : '') + '>';
+  else h += '<input id="' + id + '" type="' + tipo + '" value="' + esc(tipo === 'date' ? String(v).slice(0,10) : v) + '"' + (tipo === 'url' ? ' placeholder="Cole o link do vídeo no YouTube"' : '') + '>';
   return h + '</div>';
 }
-function abrirVeic(id){
-  var v = id ? Object.assign({}, achaVeic(id)) : {'Situação':'Disponível','Publicar no site':'SIM','Destaque':'NÃO','Origem':'Próprio','Categoria':CATS[0]};
-  var lista = fotos(v);
+function abrirVeic(id, pre){
+  var v = id ? Object.assign({}, achaVeic(id)) : Object.assign({'Situação':'Disponível','Publicar no site':'SIM','Destaque':'NÃO','Onde está':'Pátio da loja','Categoria':CATS[0]}, pre || {});
+  var lista = fotos(v), sel = opcs(v);
   var f = $('#fVeic');
-  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.3rem">' + (id ? esc(v['Modelo']) : 'Cadastrar motorhome') + '</h2><button class="btn cont peq" type="button" id="xVeic">Fechar ✕</button></div><div class="mb">' +
+  f.innerHTML = '<div class="mhd"><h2 style="font-size:1.3rem">' + (id ? esc(nomeMh(v)) : 'Cadastrar motorhome') + '</h2><button class="btn cont peq" type="button" id="xVeic">Fechar ✕</button></div><div class="mb">' +
     CAMPOS_V.map(function(c, i){ return campo(c[0], c[1], v[c[0]], 'cv' + i); }).join('') +
+    '<div class="todo"><span class="rot">Opcionais <span style="font-weight:400">(toque para marcar o que o motorhome tem)</span></span><div class="opcs" id="vOpcs"></div></div>' +
     '<div class="todo"><span class="rot">Fotos <span style="font-weight:400">(a primeira é a capa · a marca d\'água é colocada automaticamente)</span></span><div class="fotos" id="vFotos"></div><div class="prog" id="vProg"></div></div>' +
     '</div><div class="mf">' + (id ? '<a class="btn cont" target="_blank" rel="noopener" href="' + esc(linkMh(v)) + '" style="margin-right:auto">Ver no site</a>' : '') + '<button type="button" class="btn cont" id="cancVeic">Cancelar</button><button type="button" class="btn pri" id="salvarVeic">Salvar</button></div>';
+  var idx = function(nome){ for (var i = 0; i < CAMPOS_V.length; i++) if (CAMPOS_V[i][0] === nome) return '#cv' + i; };
+  function desenharOpcs(){
+    var todos = S.listas.opcionais.slice(); sel.forEach(function(o){ if (todos.indexOf(o) < 0) todos.push(o); });
+    $('#vOpcs').innerHTML = todos.map(function(o){ return '<button type="button" data-op="' + esc(o) + '" aria-pressed="' + (sel.indexOf(o) >= 0) + '">' + icone(o) + ' ' + esc(o) + '</button>'; }).join('') +
+      '<button type="button" class="mais-item" id="novoOpc">＋ Novo opcional</button>';
+  }
+  desenharOpcs();
+  $('#vOpcs').onclick = function(e){
+    var b = e.target.closest('[data-op]');
+    if (b){ var o = b.dataset.op, k = sel.indexOf(o); if (k >= 0) sel.splice(k, 1); else sel.push(o); b.setAttribute('aria-pressed', k < 0); return; }
+    if (e.target.closest('#novoOpc')){
+      var nome = prompt('Nome do novo opcional (ex.: Cervejeira):'); if (!nome || !nome.trim()) return;
+      api('POST', {acao:'addLista', lista:'opcional', nome:nome.trim()}).then(function(r){ if (S.listas.opcionais.indexOf(r.nome) < 0) S.listas.opcionais.push(r.nome); if (sel.indexOf(r.nome) < 0) sel.push(r.nome); desenharOpcs(); toast('Opcional cadastrado'); }).catch(function(err){ alert(err.message); });
+    }
+  };
+  $('#novaMarca').onclick = function(){
+    var nome = prompt('Nome da nova marca:'); if (!nome || !nome.trim()) return;
+    api('POST', {acao:'addLista', lista:'marca', nome:nome.trim()}).then(function(r){
+      if (!S.listas.marcas.some(function(m){ return m.nome === r.nome; })) S.listas.marcas.push({nome:r.nome, logo:''});
+      var s = $(idx('Marca')); if (![].some.call(s.options, function(o){ return o.value === r.nome; })) s.add(new Option(r.nome, r.nome)); s.value = r.nome; toast('Marca cadastrada');
+    }).catch(function(err){ alert(err.message); });
+  };
   function desenharFotos(){
     $('#vFotos').innerHTML = lista.map(function(fid, k){
       return '<div class="f' + (k === 0 ? ' capa' : '') + '" style="background-image:url(\'' + esc(fotoUrl(fid, 400)) + '\')">' + (k === 0 ? '<span class="selo">Capa</span>' : '') +
@@ -621,10 +1025,10 @@ function abrirVeic(id){
     }).join('') + '<label class="add-foto">＋ Adicionar fotos<input type="file" accept="image/*" multiple id="vArq"></label>';
     $('#vArq').onchange = function(){ enviarFotos([].slice.call(this.files)); this.value = ''; };
   }
-  function coletar(){ var d = {}; if (v['ID']) d['ID'] = v['ID']; CAMPOS_V.forEach(function(c, i){ d[c[0]] = $('#cv' + i).value; }); d['Fotos'] = lista.join(','); return d; }
+  function coletar(){ var d = {}; if (v['ID']) d['ID'] = v['ID']; CAMPOS_V.forEach(function(c, i){ d[c[0]] = $('#cv' + i).value; }); d['Fotos'] = lista.join(','); d['Opcionais'] = sel.join(' | '); return d; }
   function garantirId(){
     if (v['ID']) return Promise.resolve(v['ID']);
-    if (!$('#cv0').value.trim()) return Promise.reject(new Error('Escreva o modelo antes de adicionar fotos.'));
+    if (!$(idx('Modelo')).value.trim()) return Promise.reject(new Error('Escreva o modelo antes de adicionar fotos.'));
     return api('POST', {acao:'salvarVeiculo', veiculo:coletar()}).then(function(r){ v['ID'] = r.id; return r.id; });
   }
   function enviarFotos(arqs){
@@ -635,14 +1039,14 @@ function abrirVeic(id){
       function prox(){
         if (k >= arqs.length) { $('#vProg').textContent = '✓ ' + arqs.length + ' foto(s) enviada(s). Clique em Salvar.'; bt.disabled = false; return; }
         $('#vProg').textContent = 'Enviando foto ' + (k + 1) + ' de ' + arqs.length + '…';
-        prepararFoto(arqs[k]).then(function(b64){ return api('POST', {acao:'uploadFoto', veiculo:vid, nome:(v['Modelo'] || 'foto') + ' ' + (lista.length + 1), base64:b64}); })
+        prepararFoto(arqs[k]).then(function(b64){ return api('POST', {acao:'uploadFoto', veiculo:vid, nome:(nomeMh(v) || $(idx('Modelo')).value || 'foto') + ' ' + (lista.length + 1), base64:b64}); })
           .then(function(r){ lista.push(r.fileId); desenharFotos(); k++; prox(); })
           .catch(function(err){ $('#vProg').textContent = 'Erro: ' + err.message; bt.disabled = false; });
       }
       prox();
     }).catch(function(err){ alert(err.message); bt.disabled = false; });
   }
-  f.onclick = function(e){
+  $('#vFotos').onclick = function(e){
     var m = e.target.closest('[data-mv]'); if (m){ var i = +m.dataset.mv, j = i + (+m.dataset.d); if (j >= 0 && j < lista.length){ var t = lista[i]; lista[i] = lista[j]; lista[j] = t; desenharFotos(); } return; }
     var r = e.target.closest('[data-rm]'); if (r){ if (confirm('Remover esta foto do anúncio?')) { lista.splice(+r.dataset.rm, 1); desenharFotos(); } }
   };
