@@ -328,7 +328,7 @@ var ONDE = ['Pátio da loja','Com o proprietário'];
 var TIPOS_EV = ['Retorno','Visita','Reunião','Atualizar km','Compromisso pessoal'];
 var COR_EV = {'Retorno':'#C4A35A','Visita':'#4C8B63','Reunião':'#17414F','Atualizar km':'#7A5CA8','Compromisso pessoal':'#8A8F93'};
 var FAIXAS = [['','Não informado'],['200000','Até R$ 200 mil'],['350000','Até R$ 350 mil'],['500000','Até R$ 500 mil'],['800000','Até R$ 800 mil'],['2000000','Acima de R$ 800 mil']];
-var ICONES = [[/ar.?condicionado|climatiz/i,'❄️'],[/aquecedor|calefa/i,'🔥'],[/solar/i,'☀️'],[/inversor|bateria/i,'🔋'],[/gerador/i,'⚡'],[/sapata|nivelad/i,'🛠️'],[/toldo/i,'⛱️'],[/cozinha|fog[aã]o|cooktop/i,'🍳'],[/tv|televis/i,'📺'],[/banheiro|chuveiro|wc/i,'🚿'],[/[aá]gua quente|boiler/i,'♨️'],[/geladeira|refrigerador|freezer/i,'🧊'],[/micro.?ondas|forno/i,'🍲'],[/cama/i,'🛏️'],[/c[aâ]mera|r[eé]/i,'📷'],[/bagageiro|ba[uú]/i,'🧳'],[/bicicleta|bike/i,'🚲'],[/wi.?fi|internet|starlink/i,'📶'],[/cervej|chopeira/i,'🍺'],[/som|r[aá]dio|multim/i,'🎵'],[/engate|reboque/i,'🔗'],[/tanque|caixa d/i,'💧'],[/moto/i,'🏍️'],[/churrasq/i,'🍖']];
+var ICONES = [[/piloto autom/i,'🎛️'],[/teto solar|claraboia/i,'🌤️'],[/maxiclima|exaustor|ventila/i,'🌀'],[/ar.?condicionado|climatiz/i,'❄️'],[/aquecedor|calefa/i,'🔥'],[/solar/i,'☀️'],[/inversor|bateria/i,'🔋'],[/gerador/i,'⚡'],[/sapata|nivelad/i,'🛠️'],[/toldo/i,'⛱️'],[/toalheiro/i,'♨️'],[/lava|secadora/i,'🧺'],[/lou[cç]a|pratos|talheres/i,'🍽️'],[/micro.?ondas|forno/i,'🍲'],[/cozinha|fog[aã]o|cooktop/i,'🍳'],[/\btvs?\b|televis/i,'📺'],[/c[aâ]mera|r[eé]\b/i,'📷'],[/banheiro|chuveiro|\bwc\b|\bbox\b/i,'🚿'],[/[aá]gua quente|boiler/i,'♨️'],[/geladeira|refrigerador|freezer/i,'🧊'],[/cama/i,'🛏️'],[/banco|poltrona|assento/i,'💺'],[/escada/i,'🪜'],[/ilumina|\bluz|\bled/i,'💡'],[/janela/i,'🪟'],[/\baros?\b|rodas?\b|pneu/i,'🛞'],[/moto/i,'🏍️'],[/tulha|bagageiro|ba[uú]\b|bagagem/i,'🧳'],[/bicicleta|bike/i,'🚲'],[/wi.?fi|internet|starlink/i,'📶'],[/cervej|chopeira/i,'🍺'],[/\bsom\b|r[aá]dio|multim/i,'🎵'],[/engate|reboque/i,'🔗'],[/tanque|caixa d/i,'💧'],[/churrasq/i,'🍖']];
 function icone(o){ for (var i = 0; i < ICONES.length; i++) if (ICONES[i][0].test(o)) return ICONES[i][1]; return '✔️'; }
 var SITE = C.SITE_URL || 'https://www.gabrielmotorhomes.com.br/';
 var S = { chave:'', cli:[], est:[], hist:[], ag:[], listas:{marcas:[],opcionais:[]}, busca:'', mes:null, diaSel:null, ultimoBackup:'' };
@@ -875,6 +875,7 @@ function textoDivulgar(v){
   var o = opcs(v);
   return '🚐 ' + nomeMh(v) + (v['Ano'] ? ' ' + v['Ano'] : '') + '\n\n' +
     (v['Km'] ? '🛣️ ' + Number(v['Km']).toLocaleString('pt-BR') + ' km\n' : '') +
+    (v['Lugares para viajar'] ? '💺 Viaja ' + v['Lugares para viajar'] + ' pessoas\n' : '') +
     (v['Lugares para dormir'] ? '🛏️ Dorme ' + v['Lugares para dormir'] + ' pessoas\n' : '') +
     (v['Comprimento (m)'] ? '📏 ' + String(v['Comprimento (m)']).replace('.', ',') + ' m\n' : '') +
     (v['Câmbio'] ? '⚙️ Câmbio ' + String(v['Câmbio']).toLowerCase() + (v['Combustível'] ? ' · ' + String(v['Combustível']).toLowerCase() : '') + '\n' : '') +
@@ -974,7 +975,7 @@ function prepararFoto(file){
 
 /* ---------- Modal do motorhome ---------- */
 var CAMPOS_V = [['Marca','marca'],['Modelo','text'],['Categoria','sel:' + CATS.join('|')],['Situação','sel:Disponível|Reservado|Vendido'],['Publicar no site','sel:SIM|NÃO'],
-  ['Preço','number'],['Destaque','sel:NÃO|SIM'],['Ano','number'],['Km','number'],['Lugares para dormir','number'],['Comprimento (m)','text'],
+  ['Preço','number'],['Destaque','sel:NÃO|SIM'],['Ano','number'],['Km','number'],['Lugares para viajar','number'],['Lugares para dormir','number'],['Comprimento (m)','text'],
   ['Combustível','sel:Diesel|Gasolina|Flex'],['Câmbio','sel:Manual|Automático'],['Onde está','sel:' + ONDE.join('|')],['Próxima atualização','date'],
   ['Proprietário','text'],['Telefone do proprietário','tel'],['Vídeo YouTube','url'],['Descrição','area']];
 function campo(nome, tipo, valor, id){
