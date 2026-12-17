@@ -886,6 +886,7 @@ function textoDivulgar(v){
   return '🚐 ' + nomeMh(v) + (v['Ano'] ? ' ' + v['Ano'] : '') + '\n\n' +
     (v['Km'] ? '🛣️ ' + Number(v['Km']).toLocaleString('pt-BR') + ' km\n' : '') +
     (v['Lugares para viajar'] ? '💺 Viaja ' + v['Lugares para viajar'] + ' pessoas\n' : '') +
+    (v['Habilitação'] ? '🪪 Habilitação categoria ' + v['Habilitação'] + '\n' : '') +
     (v['Lugares para dormir'] ? '🛏️ Dorme ' + v['Lugares para dormir'] + ' pessoas\n' : '') +
     (v['Comprimento (m)'] ? '📏 ' + String(v['Comprimento (m)']).replace('.', ',') + ' m\n' : '') +
     (v['Câmbio'] ? '⚙️ Câmbio ' + String(v['Câmbio']).toLowerCase() + (v['Combustível'] ? ' · ' + String(v['Combustível']).toLowerCase() : '') + '\n' : '') +
@@ -992,7 +993,7 @@ function prepararFoto(file){
 
 /* ---------- Modal do motorhome ---------- */
 var CAMPOS_V = [['Marca','marca'],['Modelo','text'],['Categoria','sel:' + CATS.join('|')],['Situação','sel:Disponível|Reservado|Vendido'],['Publicar no site','sel:SIM|NÃO'],
-  ['Preço','number'],['Destaque','sel:NÃO|SIM'],['Ano','number'],['Km','number'],['Lugares para viajar','number'],['Lugares para dormir','number'],['Comprimento (m)','text'],
+  ['Preço','number'],['Destaque','sel:NÃO|SIM'],['Ano','number'],['Km','number'],['Lugares para viajar','number'],['Habilitação','sel:|B|C|D'],['Lugares para dormir','number'],['Comprimento (m)','text'],
   ['Combustível','sel:Diesel|Gasolina|Flex'],['Câmbio','sel:Manual|Automático'],['Onde está','sel:' + ONDE.join('|')],['Próxima atualização','date'],
   ['Proprietário','text'],['Telefone do proprietário','tel'],['Vídeo YouTube','url'],['Descrição','area']];
 function campo(nome, tipo, valor, id){
