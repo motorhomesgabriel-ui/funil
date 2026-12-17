@@ -729,10 +729,10 @@ function cap(s){ return s.toLowerCase().split(' ').map(function(w, i){ return (i
 function interpretar(t){
   t = t.replace(/\s+/g, ' ').trim();
   var o = { 'Descrição': t.charAt(0).toUpperCase() + t.slice(1) };
-  var tel = t.match(/(\d[\d\s.\-]{8,}\d)/); if (tel) o['Telefone'] = tel[1].replace(/\D/g, '');
-  var nome = t.replace(/^(cadastr\w*|novo cliente|cliente)\s*(para mim|pra mim|o|a)?\s*/i, '').split(/,|\btelefone\b|\bfone\b|\bcelular\b|\bwhats\w*\b|\d/i)[0].trim();
+  var tel = t.match(/(\(?\d[\d\s.\-()]{8,}\d)/); if (tel) o['Telefone'] = tel[1].replace(/\D/g, '');
+  var nome = t.replace(/^(cadastr\w*|novo cliente|cliente)\s+((para mim|pra mim|o|a)\s+)?/i, '').split(/,|\btelefone\b|\bfone\b|\bcelular\b|\bwhats\w*\b|\(|\d/i)[0].trim();
   if (nome) o['Nome'] = cap(nome);
-  var cid = t.match(/\b(?:mora em|mora no|mora na|é de|cidade de|cidade)\s+([A-Za-zÀ-ú]+(?:\s+(?:do|da|de|dos|das)?\s*[A-ZÀ-Ú][A-Za-zÀ-ú]+)*)/);
+  var cid = t.match(/(?:^|\s)(?:mora em|mora no|mora na|é de|é do|é da|sou de|cidade de|cidade)\s+([A-Za-zÀ-ú]+(?:\s+(?:do|da|de|dos|das)?\s*[A-ZÀ-Ú][A-Za-zÀ-ú]+)*)/);
   if (cid) o['Cidade'] = cap(cid[1]);
   var mail = t.replace(/\s+arroba\s+/gi, '@').replace(/\s+ponto\s+/gi, '.').match(/[\w.\-]+@[\w\-]+\.[\w.]+/); if (mail) o['E-mail'] = mail[0].toLowerCase();
   var low = t.toLowerCase(), it = [];
