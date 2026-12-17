@@ -361,6 +361,7 @@ function faixaTxt(v){ v = String(v || ''); var f = FAIXAS.filter(function(x){ re
 function cats(c){ return String(c['Interesses'] || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean); }
 function opcs(v){ return String(v['Opcionais'] || '').split('|').map(function(s){ return s.trim(); }).filter(Boolean); }
 function fotos(v){ return String(v['Fotos'] || '').split(/[\s,;]+/).filter(Boolean); }
+function fotosInt(v){ return String(v['Fotos internas'] || '').split(/[\s,;]+/).filter(Boolean); }
 function fotoUrl(u, w){ u = String(u || ''); var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/); if (m) u = m[1]; if (/^[\w-]{20,}$/.test(u)) return 'https://lh3.googleusercontent.com/d/' + u + '=w' + (w || 600); return /^https?:\/\//.test(u) ? u : ''; }
 function linkMh(v){ return SITE + '#mh-' + encodeURIComponent(v['ID']); }
 function nomeMh(v){ return [v['Marca'], v['Modelo']].filter(Boolean).join(' '); }
@@ -579,7 +580,7 @@ function desenharEstoque(){
     var f = fotoUrl(fotos(v)[0], 600), n = compativeis(v).length, px = String(v['Próxima atualização'] || '').slice(0,10);
     return '<div class="mh"><div class="capa" style="' + (f ? 'background-image:url(\'' + esc(f) + '\')' : '') + '"><span class="tag">' + esc(v['Situação']) + (String(v['Publicar no site']).toUpperCase() === 'SIM' ? ' · no site' : ' · fora do site') + '</span></div>' +
       '<div class="corpo"><div>' + (v['Marca'] ? '<span class="tag t-marca">' + esc(v['Marca']) + '</span>' : '') + '<span class="tag t-cat">' + esc(v['Categoria'] || 'Sem categoria') + '</span>' + (v['Onde está'] ? '<span class="tag t-onde">' + esc(v['Onde está']) + '</span>' : '') + '</div><b>' + esc(v['Modelo']) + '</b>' +
-      '<span>' + esc(v['Ano'] || '') + (v['Km'] ? ' · ' + Number(v['Km']).toLocaleString('pt-BR') + ' km' : '') + ' · ' + fotos(v).length + ' foto(s)</span>' +
+      '<span>' + esc(v['Ano'] || '') + (v['Km'] ? ' · ' + Number(v['Km']).toLocaleString('pt-BR') + ' km' : '') + ' · ' + (fotos(v).length + fotosInt(v).length) + ' foto(s)</span>' +
       (v['Proprietário'] ? '<span>🔑 ' + esc(v['Proprietário']) + '</span>' : '') +
       (px && v['Situação'] !== 'Vendido' ? '<span class="tag ' + (px <= h ? 'atras' : '') + '" style="align-self:flex-start">Km: atualizar ' + (px <= h ? 'agora' : 'em ' + dataBR(px)) + '</span>' : '') +
       '<div class="preco">' + brl(v['Preço']) + '</div>' +
@@ -897,7 +898,7 @@ function textoDivulgar(v){
 }
 function abrirDivulgar(vid){
   var v = achaVeic(vid); if (!v) return;
-  var fs = fotos(v), f = $('#fDiv');
+  var fs = fotos(v).concat(fotosInt(v)), f = $('#fDiv');
   f.innerHTML = '<div class="mhd"><h2 style="font-size:1.2rem">Divulgar: ' + esc(nomeMh(v)) + '</h2><button class="btn cont peq" type="button" id="xDiv">Fechar ✕</button></div><div class="mb">' +
     '<div class="todo"><p style="margin:0 0 8px"><b>1.</b> Baixe as fotos (já com a marca d\'água) · <b>2.</b> Copie o texto · <b>3.</b> Abra o Instagram e publique.</p></div>' +
     '<div class="todo"><span class="rot">Fotos</span>' + (fs.length ? '<div class="fotos-d">' + fs.map(function(x, k){ return '<a href="' + esc(fotoUrl(x, 1600)) + '" target="_blank" rel="noopener" data-baixar="' + k + '" style="background-image:url(\'' + esc(fotoUrl(x, 300)) + '\')"><span>⬇ Foto ' + (k + 1) + '</span></a>'; }).join('') + '</div><button type="button" class="btn cont peq" id="baixarTodas" style="margin-top:8px">⬇ Baixar todas</button>' : '<p>Este motorhome ainda não tem fotos.</p>') + '</div>' +
@@ -1008,12 +1009,13 @@ function campo(nome, tipo, valor, id){
 }
 function abrirVeic(id, pre){
   var v = id ? Object.assign({}, achaVeic(id)) : Object.assign({'Situação':'Disponível','Publicar no site':'SIM','Destaque':'NÃO','Onde está':'Pátio da loja','Categoria':CATS[0]}, pre || {});
-  var lista = fotos(v), sel = opcs(v);
+  var grupos = { ext: fotos(v), int: fotosInt(v) }, sel = opcs(v);
   var f = $('#fVeic');
   f.innerHTML = '<div class="mhd"><h2 style="font-size:1.3rem">' + (id ? esc(nomeMh(v)) : 'Cadastrar motorhome') + '</h2><button class="btn cont peq" type="button" id="xVeic">Fechar ✕</button></div><div class="mb">' +
     CAMPOS_V.map(function(c, i){ return campo(c[0], c[1], v[c[0]], 'cv' + i); }).join('') +
     '<div class="todo"><span class="rot">Opcionais <span style="font-weight:400">(toque para marcar o que o motorhome tem)</span></span><div class="opcs" id="vOpcs"></div></div>' +
-    '<div class="todo"><span class="rot">Fotos <span style="font-weight:400">(a primeira é a capa · a marca d\'água é colocada automaticamente)</span></span><div class="fotos" id="vFotos"></div><div class="prog" id="vProg"></div></div>' +
+    '<div class="todo"><span class="rot">📷 Fotos externas <span style="font-weight:400">(por fora · a primeira é a capa · a marca d\'água é colocada automaticamente)</span></span><div class="fotos" id="vFotos_ext"></div><div class="prog" id="vProg_ext"></div></div>' +
+    '<div class="todo"><span class="rot">🛋️ Fotos internas <span style="font-weight:400">(por dentro do motorhome)</span></span><div class="fotos" id="vFotos_int"></div><div class="prog" id="vProg_int"></div></div>' +
     '</div><div class="mf">' + (id ? '<a class="btn cont" target="_blank" rel="noopener" href="' + esc(linkMh(v)) + '" style="margin-right:auto">Ver no site</a>' : '') + '<button type="button" class="btn cont" id="cancVeic">Cancelar</button><button type="button" class="btn pri" id="salvarVeic">Salvar</button></div>';
   var idx = function(nome){ for (var i = 0; i < CAMPOS_V.length; i++) if (CAMPOS_V[i][0] === nome) return '#cv' + i; };
   function desenharOpcs(){
@@ -1037,39 +1039,44 @@ function abrirVeic(id, pre){
       var s = $(idx('Marca')); if (![].some.call(s.options, function(o){ return o.value === r.nome; })) s.add(new Option(r.nome, r.nome)); s.value = r.nome; toast('Marca cadastrada');
     }).catch(function(err){ alert(err.message); });
   };
-  function desenharFotos(){
-    $('#vFotos').innerHTML = lista.map(function(fid, k){
-      return '<div class="f' + (k === 0 ? ' capa' : '') + '" style="background-image:url(\'' + esc(fotoUrl(fid, 400)) + '\')">' + (k === 0 ? '<span class="selo">Capa</span>' : '') +
-        '<div class="bt"><button type="button" data-mv="' + k + '" data-d="-1" title="Mover para a esquerda">◀</button><button type="button" data-rm="' + k + '" title="Remover">✕</button><button type="button" data-mv="' + k + '" data-d="1" title="Mover para a direita">▶</button></div></div>';
-    }).join('') + '<label class="add-foto">＋ Adicionar fotos<input type="file" accept="image/*" multiple id="vArq"></label>';
-    $('#vArq').onchange = function(){ enviarFotos([].slice.call(this.files)); this.value = ''; };
+  function desenharFotos(g){
+    var lista = grupos[g];
+    $('#vFotos_' + g).innerHTML = lista.map(function(fid, k){
+      var capa = g === 'ext' && k === 0;
+      return '<div class="f' + (capa ? ' capa' : '') + '" style="background-image:url(\'' + esc(fotoUrl(fid, 400)) + '\')">' + (capa ? '<span class="selo">Capa</span>' : '') +
+        '<div class="bt"><button type="button" data-g="' + g + '" data-mv="' + k + '" data-d="-1" title="Mover para a esquerda">◀</button><button type="button" data-g="' + g + '" data-rm="' + k + '" title="Remover">✕</button><button type="button" data-g="' + g + '" data-mv="' + k + '" data-d="1" title="Mover para a direita">▶</button></div></div>';
+    }).join('') + '<label class="add-foto">＋ Adicionar fotos ' + (g === 'ext' ? 'externas' : 'internas') + '<input type="file" accept="image/*" multiple id="vArq_' + g + '"></label>';
+    $('#vArq_' + g).onchange = function(){ enviarFotos(g, [].slice.call(this.files)); this.value = ''; };
   }
-  function coletar(){ var d = {}; if (v['ID']) d['ID'] = v['ID']; CAMPOS_V.forEach(function(c, i){ d[c[0]] = $('#cv' + i).value; }); d['Fotos'] = lista.join(','); d['Opcionais'] = sel.join(' | '); return d; }
+  function coletar(){ var d = {}; if (v['ID']) d['ID'] = v['ID']; CAMPOS_V.forEach(function(c, i){ d[c[0]] = $('#cv' + i).value; }); d['Fotos'] = grupos.ext.join(','); d['Fotos internas'] = grupos.int.join(','); d['Opcionais'] = sel.join(' | '); return d; }
   function garantirId(){
     if (v['ID']) return Promise.resolve(v['ID']);
     if (!$(idx('Modelo')).value.trim()) return Promise.reject(new Error('Escreva o modelo antes de adicionar fotos.'));
     return api('POST', {acao:'salvarVeiculo', veiculo:coletar()}).then(function(r){ v['ID'] = r.id; return r.id; });
   }
-  function enviarFotos(arqs){
+  function enviarFotos(g, arqs){
     if (!arqs.length) return;
+    var lista = grupos[g];
     var bt = $('#salvarVeic'); bt.disabled = true;
     garantirId().then(function(vid){
       var k = 0;
       function prox(){
-        if (k >= arqs.length) { $('#vProg').textContent = '✓ ' + arqs.length + ' foto(s) enviada(s). Clique em Salvar.'; bt.disabled = false; return; }
-        $('#vProg').textContent = 'Enviando foto ' + (k + 1) + ' de ' + arqs.length + '…';
-        prepararFoto(arqs[k]).then(function(b64){ return api('POST', {acao:'uploadFoto', veiculo:vid, nome:(nomeMh(v) || $(idx('Modelo')).value || 'foto') + ' ' + (lista.length + 1), base64:b64}); })
-          .then(function(r){ lista.push(r.fileId); desenharFotos(); k++; prox(); })
-          .catch(function(err){ $('#vProg').textContent = 'Erro: ' + err.message; bt.disabled = false; });
+        if (k >= arqs.length) { $('#vProg_' + g).textContent = '✓ ' + arqs.length + ' foto(s) enviada(s). Clique em Salvar.'; bt.disabled = false; return; }
+        $('#vProg_' + g).textContent = 'Enviando foto ' + (k + 1) + ' de ' + arqs.length + '…';
+        prepararFoto(arqs[k]).then(function(b64){ return api('POST', {acao:'uploadFoto', veiculo:vid, nome:(nomeMh(v) || $(idx('Modelo')).value || 'foto') + (g === 'int' ? ' interna ' : ' ') + (lista.length + 1), base64:b64}); })
+          .then(function(r){ lista.push(r.fileId); desenharFotos(g); k++; prox(); })
+          .catch(function(err){ $('#vProg_' + g).textContent = 'Erro: ' + err.message; bt.disabled = false; });
       }
       prox();
     }).catch(function(err){ alert(err.message); bt.disabled = false; });
   }
-  $('#vFotos').onclick = function(e){
-    var m = e.target.closest('[data-mv]'); if (m){ var i = +m.dataset.mv, j = i + (+m.dataset.d); if (j >= 0 && j < lista.length){ var t = lista[i]; lista[i] = lista[j]; lista[j] = t; desenharFotos(); } return; }
-    var r = e.target.closest('[data-rm]'); if (r){ if (confirm('Remover esta foto do anúncio?')) { lista.splice(+r.dataset.rm, 1); desenharFotos(); } }
+  $('#vFotos_ext').onclick = $('#vFotos_int').onclick = function(e){
+    var m = e.target.closest('[data-mv]'), r = e.target.closest('[data-rm]'), b = m || r; if (!b) return;
+    var g = b.dataset.g, lista = grupos[g];
+    if (m){ var i = +m.dataset.mv, j = i + (+m.dataset.d); if (j >= 0 && j < lista.length){ var x = lista[i]; lista[i] = lista[j]; lista[j] = x; desenharFotos(g); } return; }
+    if (confirm('Remover esta foto do anúncio?')) { lista.splice(+r.dataset.rm, 1); desenharFotos(g); }
   };
-  desenharFotos();
+  desenharFotos('ext'); desenharFotos('int');
   $('#xVeic').onclick = $('#cancVeic').onclick = function(){ $('#dVeic').close(); if (v['ID'] && !id) carregar(); };
   $('#salvarVeic').onclick = function(){
     var d = coletar(); if (!d['Modelo']) return alert('Informe o modelo.');
